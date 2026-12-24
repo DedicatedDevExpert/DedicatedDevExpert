@@ -1,42 +1,16 @@
-
-    <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="1000"
-        height="280"
-        viewBox="0 0 1000 280"
-        role="img"
-    >
-        <title>Marcos Oliveira - Ciência de Dados e IA</title>
-
-        <defs>
-            
-    <linearGradient
-        id="main-gradient"
-        x1="0%" y1="0%"
-        x2="100%" y2="0%"
-    >
-        <stop offset="0%" stop-color="#09627F"/>
-        <stop offset="100%" stop-color="#34C1C6"/>
-    </linearGradient>
-    
-    <linearGradient
-        id="panel-gradient"
-        x1="0%" y1="0%"
-        x2="100%" y2="0%"
-    >
-        <stop offset="0%" stop-color="#0D1725"/>
-        <stop offset="100%" stop-color="#12333D"/>
-    </linearGradient>
-    
-        </defs>
-
-        
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1000" height="280"
+     viewBox="0 0 1000 280"
+     role="img">
+  <title>Marcos Oliveira - Ciência de Dados e IA</title>
+  <defs><linearGradient id="main-gradient" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#09627F"/><stop offset="100%" stop-color="#34C1C6"/></linearGradient><linearGradient id="panel-gradient" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0D1725"/><stop offset="100%" stop-color="#102B38"/></linearGradient></defs>
     <rect
         width="1000"
         height="280"
         rx="20"
         fill="#0A0F1A"
-        stroke="#197473"
+        stroke="#183747"
         stroke-width="1.5"
     />
     
@@ -46,43 +20,7 @@
         rx="3"
         fill="url(#main-gradient)"
     />
-    
-    <text
-        x="48"
-        y="65"
-        fill="#34C1C6"
-        font-family="'JetBrains Mono', Consolas, monospace"
-        font-size="12"
-        font-weight="700"
-    >INTELIGÊNCIA • DADOS • TECNOLOGIA</text>
-    
-    <text
-        x="45"
-        y="125"
-        fill="#E2E8F0"
-        font-family="'Segoe UI', Inter, Roboto, Arial, sans-serif"
-        font-size="43"
-        font-weight="700"
-    >Marcos Oliveira</text>
-    
-    <text
-        x="48"
-        y="160"
-        fill="#1F9BA1"
-        font-family="'JetBrains Mono', Consolas, monospace"
-        font-size="13"
-        font-weight="700"
-    >CIÊNCIA DE DADOS  |  INTELIGÊNCIA ARTIFICIAL</text>
-    
-    <text
-        x="48"
-        y="202"
-        fill="#94A3B8"
-        font-family="'Segoe UI', Inter, Roboto, Arial, sans-serif"
-        font-size="15"
-        font-weight="400"
-    >Explorando dados, inteligência artificial e visualização de informações.</text>
-    
+    <text x="48" y="65" fill="#34C1C6" font-family="Consolas, 'Courier New', monospace" font-size="12" font-weight="700" text-anchor="start" >INTELIGÊNCIA • DADOS • TECNOLOGIA</text><text x="45" y="125" fill="#E5EEF2" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="700" text-anchor="start" >Marcos Oliveira</text><text x="48" y="160" fill="#34C1C6" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="700" text-anchor="start" >CIÊNCIA DE DADOS  |  INTELIGÊNCIA ARTIFICIAL</text><text x="48" y="202" fill="#94A3B8" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start" >Explorando dados, inteligência artificial e visualização de informações.</text>
     <rect
         x="48" y="222"
         width="105" height="4"
@@ -98,16 +36,7 @@
         stroke="#197473"
         stroke-opacity="0.55"
     />
-    
-    <text
-        x="635"
-        y="70"
-        fill="#34C1C6"
-        font-family="'JetBrains Mono', Consolas, monospace"
-        font-size="12"
-        font-weight="700"
-    >DATA ANALYTICS</text>
-    
+    <text x="635" y="70" fill="#34C1C6" font-family="Consolas, 'Courier New', monospace" font-size="12" font-weight="700" text-anchor="start" >DATA ANALYTICS</text>
         <line
             x1="635" y1="105"
             x2="930" y2="105"
@@ -267,6 +196,4 @@
             fill="#34C1C6"
         />
         
-
-    </svg>
-    
+</svg>

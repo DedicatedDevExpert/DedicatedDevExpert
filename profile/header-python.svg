@@ -1,36 +1,10 @@
-
-    <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="1000"
-        height="280"
-        viewBox="0 0 1000 280"
-        role="img"
-    >
-        <title>Cabeçalho - Marcos Oliveira</title>
-
-        <defs>
-            
-    <linearGradient
-        id="main-gradient"
-        x1="0%" y1="0%"
-        x2="100%" y2="0%"
-    >
-        <stop offset="0%" stop-color="#09627F"/>
-        <stop offset="100%" stop-color="#34C1C6"/>
-    </linearGradient>
-    
-    <linearGradient
-        id="panel-gradient"
-        x1="0%" y1="0%"
-        x2="100%" y2="0%"
-    >
-        <stop offset="0%" stop-color="#0D1725"/>
-        <stop offset="100%" stop-color="#12333D"/>
-    </linearGradient>
-    
-        </defs>
-
-        
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1000" height="280"
+     viewBox="0 0 1000 280"
+     role="img">
+  <title>Cabeçalho - Marcos Oliveira</title>
+  <defs><linearGradient id="main-gradient" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#09627F"/><stop offset="100%" stop-color="#34C1C6"/></linearGradient><linearGradient id="panel-gradient" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0B202B"/><stop offset="100%" stop-color="#102B38"/></linearGradient></defs>
     <rect
         width="1000"
         height="280"
@@ -48,46 +22,10 @@
         fill="url(#main-gradient)"
     />
     
-
-    <text
-        x="45"
-        y="65"
-        fill="#34C1C6"
-        font-family="'JetBrains Mono', Consolas, monospace"
-        font-size="12"
-        font-weight="600"
-    >PORTFOLIO  /  DATA &amp; AI</text>
-    
-
-    <text
-        x="45"
-        y="125"
-        fill="#E2E8F0"
-        font-family="'Segoe UI', Inter, Roboto, Arial, sans-serif"
-        font-size="36"
-        font-weight="700"
-    >Marcos Oliveira</text>
-    
-
-    <text
-        x="45"
-        y="163"
-        fill="#34C1C6"
-        font-family="'JetBrains Mono', Consolas, monospace"
-        font-size="14"
-        font-weight="600"
-    >CIÊNCIA DE DADOS  |  INTELIGÊNCIA ARTIFICIAL</text>
-    
-
-    <text
-        x="45"
-        y="199"
-        fill="#94A3B8"
-        font-family="'Segoe UI', Inter, Roboto, Arial, sans-serif"
-        font-size="13"
-        font-weight="400"
-    >Explorando dados, inteligência artificial e visualização de informações.</text>
-    
+<text x="45" y="65" fill="#34C1C6" font-family="Consolas, 'Courier New', monospace" font-size="12" font-weight="600" text-anchor="start" >PORTFOLIO  /  DATA &amp; AI</text>
+<text x="45" y="125" fill="#E5EEF2" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" text-anchor="start" >Marcos Oliveira</text>
+<text x="45" y="163" fill="#34C1C6" font-family="Consolas, 'Courier New', monospace" font-size="14" font-weight="600" text-anchor="start" >CIÊNCIA DE DADOS  |  INTELIGÊNCIA ARTIFICIAL</text>
+<text x="45" y="199" fill="#94A3B8" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start" >Explorando dados, inteligência artificial e visualização de informações.</text>
 
     <rect
         x="45"
@@ -106,20 +44,11 @@
         height="195"
         rx="16"
         fill="url(#panel-gradient)"
-        stroke="#197473"
+        stroke="#09627F"
         stroke-width="1"
     />
     
-
-    <text
-        x="635"
-        y="70"
-        fill="#34C1C6"
-        font-family="'JetBrains Mono', Consolas, monospace"
-        font-size="13"
-        font-weight="700"
-    >DATA ANALYTICS</text>
-    
+<text x="635" y="70" fill="#34C1C6" font-family="Consolas, 'Courier New', monospace" font-size="13" font-weight="700" text-anchor="start" >DATA ANALYTICS</text>
 
         <line
             x1="635"
@@ -162,23 +91,7 @@
             rx="4"
             fill="url(#main-gradient)"
             opacity="0.92"
-        >
-            <animate
-                attributeName="height"
-                values="0;45"
-                dur="1.2s"
-                begin="0.0s"
-                fill="freeze"
-            />
-
-            <animate
-                attributeName="y"
-                values="205;160"
-                dur="1.2s"
-                begin="0.0s"
-                fill="freeze"
-            />
-        </rect>
+        />
         
 
         <rect
@@ -189,23 +102,7 @@
             rx="4"
             fill="url(#main-gradient)"
             opacity="0.92"
-        >
-            <animate
-                attributeName="height"
-                values="0;75"
-                dur="1.2s"
-                begin="0.12s"
-                fill="freeze"
-            />
-
-            <animate
-                attributeName="y"
-                values="205;130"
-                dur="1.2s"
-                begin="0.12s"
-                fill="freeze"
-            />
-        </rect>
+        />
         
 
         <rect
@@ -216,23 +113,7 @@
             rx="4"
             fill="url(#main-gradient)"
             opacity="0.92"
-        >
-            <animate
-                attributeName="height"
-                values="0;58"
-                dur="1.2s"
-                begin="0.24s"
-                fill="freeze"
-            />
-
-            <animate
-                attributeName="y"
-                values="205;147"
-                dur="1.2s"
-                begin="0.24s"
-                fill="freeze"
-            />
-        </rect>
+        />
         
 
         <rect
@@ -243,23 +124,7 @@
             rx="4"
             fill="url(#main-gradient)"
             opacity="0.92"
-        >
-            <animate
-                attributeName="height"
-                values="0;105"
-                dur="1.2s"
-                begin="0.36s"
-                fill="freeze"
-            />
-
-            <animate
-                attributeName="y"
-                values="205;100"
-                dur="1.2s"
-                begin="0.36s"
-                fill="freeze"
-            />
-        </rect>
+        />
         
 
         <rect
@@ -270,23 +135,7 @@
             rx="4"
             fill="url(#main-gradient)"
             opacity="0.92"
-        >
-            <animate
-                attributeName="height"
-                values="0;85"
-                dur="1.2s"
-                begin="0.48s"
-                fill="freeze"
-            />
-
-            <animate
-                attributeName="y"
-                values="205;120"
-                dur="1.2s"
-                begin="0.48s"
-                fill="freeze"
-            />
-        </rect>
+        />
         
 
         <rect
@@ -297,23 +146,7 @@
             rx="4"
             fill="url(#main-gradient)"
             opacity="0.92"
-        >
-            <animate
-                attributeName="height"
-                values="0;125"
-                dur="1.2s"
-                begin="0.6s"
-                fill="freeze"
-            />
-
-            <animate
-                attributeName="y"
-                values="205;80"
-                dur="1.2s"
-                begin="0.6s"
-                fill="freeze"
-            />
-        </rect>
+        />
         
 
         <rect
@@ -324,23 +157,7 @@
             rx="4"
             fill="url(#main-gradient)"
             opacity="0.92"
-        >
-            <animate
-                attributeName="height"
-                values="0;95"
-                dur="1.2s"
-                begin="0.72s"
-                fill="freeze"
-            />
-
-            <animate
-                attributeName="y"
-                values="205;110"
-                dur="1.2s"
-                begin="0.72s"
-                fill="freeze"
-            />
-        </rect>
+        />
         
 
         <rect
@@ -351,23 +168,7 @@
             rx="4"
             fill="url(#main-gradient)"
             opacity="0.92"
-        >
-            <animate
-                attributeName="height"
-                values="0;140"
-                dur="1.2s"
-                begin="0.84s"
-                fill="freeze"
-            />
-
-            <animate
-                attributeName="y"
-                values="205;65"
-                dur="1.2s"
-                begin="0.84s"
-                fill="freeze"
-            />
-        </rect>
+        />
         
 
     <polyline
@@ -382,7 +183,7 @@
     >
     <animate
         attributeName="stroke-dashoffset"
-        values="400;0;400"
+        values="400;0"
         dur="4s"
         begin="0s"
         repeatCount="indefinite"
@@ -395,24 +196,7 @@
             cy="152"
             r="3.5"
             fill="#34C1C6"
-            opacity="0"
-        >
-            <animate
-                attributeName="opacity"
-                values="0;1"
-                dur="0.3s"
-                begin="1.0s"
-                fill="freeze"
-            />
-
-            <animate
-                attributeName="r"
-                values="2.5;4;2.5"
-                dur="2s"
-                begin="1.0s"
-                repeatCount="indefinite"
-            />
-        </circle>
+        />
         
 
         <circle
@@ -420,24 +204,7 @@
             cy="122"
             r="3.5"
             fill="#34C1C6"
-            opacity="0"
-        >
-            <animate
-                attributeName="opacity"
-                values="0;1"
-                dur="0.3s"
-                begin="1.15s"
-                fill="freeze"
-            />
-
-            <animate
-                attributeName="r"
-                values="2.5;4;2.5"
-                dur="2s"
-                begin="1.15s"
-                repeatCount="indefinite"
-            />
-        </circle>
+        />
         
 
         <circle
@@ -445,24 +212,7 @@
             cy="139"
             r="3.5"
             fill="#34C1C6"
-            opacity="0"
-        >
-            <animate
-                attributeName="opacity"
-                values="0;1"
-                dur="0.3s"
-                begin="1.3s"
-                fill="freeze"
-            />
-
-            <animate
-                attributeName="r"
-                values="2.5;4;2.5"
-                dur="2s"
-                begin="1.3s"
-                repeatCount="indefinite"
-            />
-        </circle>
+        />
         
 
         <circle
@@ -470,24 +220,7 @@
             cy="92"
             r="3.5"
             fill="#34C1C6"
-            opacity="0"
-        >
-            <animate
-                attributeName="opacity"
-                values="0;1"
-                dur="0.3s"
-                begin="1.45s"
-                fill="freeze"
-            />
-
-            <animate
-                attributeName="r"
-                values="2.5;4;2.5"
-                dur="2s"
-                begin="1.45s"
-                repeatCount="indefinite"
-            />
-        </circle>
+        />
         
 
         <circle
@@ -495,24 +228,7 @@
             cy="112"
             r="3.5"
             fill="#34C1C6"
-            opacity="0"
-        >
-            <animate
-                attributeName="opacity"
-                values="0;1"
-                dur="0.3s"
-                begin="1.6s"
-                fill="freeze"
-            />
-
-            <animate
-                attributeName="r"
-                values="2.5;4;2.5"
-                dur="2s"
-                begin="1.6s"
-                repeatCount="indefinite"
-            />
-        </circle>
+        />
         
 
         <circle
@@ -520,24 +236,7 @@
             cy="72"
             r="3.5"
             fill="#34C1C6"
-            opacity="0"
-        >
-            <animate
-                attributeName="opacity"
-                values="0;1"
-                dur="0.3s"
-                begin="1.75s"
-                fill="freeze"
-            />
-
-            <animate
-                attributeName="r"
-                values="2.5;4;2.5"
-                dur="2s"
-                begin="1.75s"
-                repeatCount="indefinite"
-            />
-        </circle>
+        />
         
 
         <circle
@@ -545,24 +244,7 @@
             cy="102"
             r="3.5"
             fill="#34C1C6"
-            opacity="0"
-        >
-            <animate
-                attributeName="opacity"
-                values="0;1"
-                dur="0.3s"
-                begin="1.9s"
-                fill="freeze"
-            />
-
-            <animate
-                attributeName="r"
-                values="2.5;4;2.5"
-                dur="2s"
-                begin="1.9s"
-                repeatCount="indefinite"
-            />
-        </circle>
+        />
         
 
         <circle
@@ -570,25 +252,6 @@
             cy="57"
             r="3.5"
             fill="#34C1C6"
-            opacity="0"
-        >
-            <animate
-                attributeName="opacity"
-                values="0;1"
-                dur="0.3s"
-                begin="2.05s"
-                fill="freeze"
-            />
-
-            <animate
-                attributeName="r"
-                values="2.5;4;2.5"
-                dur="2s"
-                begin="2.05s"
-                repeatCount="indefinite"
-            />
-        </circle>
+        />
         
-
-    </svg>
-    
+</svg>
