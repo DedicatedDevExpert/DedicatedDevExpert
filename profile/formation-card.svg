@@ -91,7 +91,7 @@ fill="none" stroke="#4493F8"
     <text
         x="95"
         y="77"
-        fill="#F0F6FC"
+        fill="#0D1117"
         font-family="'Segoe UI', Inter, Roboto, Arial, sans-serif"
         font-size="19"
         font-weight="700"
@@ -125,7 +125,7 @@ fill="none" stroke="#4493F8"
     
 
         <circle cx="35" cy="145" r="3.5"
-                fill="#34C1C6">
+                fill="#3FB950">
             <animate attributeName="opacity"
                      values="0.35;1;0.35"
                      dur="2.5s"
@@ -135,7 +135,7 @@ fill="none" stroke="#4493F8"
         
 
         <circle cx="75" cy="132" r="3.5"
-                fill="#34C1C6">
+                fill="#3FB950">
             <animate attributeName="opacity"
                      values="0.35;1;0.35"
                      dur="2.5s"
@@ -145,7 +145,7 @@ fill="none" stroke="#4493F8"
         
 
         <circle cx="115" cy="151" r="3.5"
-                fill="#34C1C6">
+                fill="#3FB950">
             <animate attributeName="opacity"
                      values="0.35;1;0.35"
                      dur="2.5s"
@@ -155,7 +155,7 @@ fill="none" stroke="#4493F8"
         
 
         <circle cx="155" cy="128" r="3.5"
-                fill="#34C1C6">
+                fill="#3FB950">
             <animate attributeName="opacity"
                      values="0.35;1;0.35"
                      dur="2.5s"
@@ -165,7 +165,7 @@ fill="none" stroke="#4493F8"
         
 
         <circle cx="195" cy="143" r="3.5"
-                fill="#34C1C6">
+                fill="#3FB950">
             <animate attributeName="opacity"
                      values="0.35;1;0.35"
                      dur="2.5s"
@@ -175,7 +175,7 @@ fill="none" stroke="#4493F8"
         
 
         <circle cx="235" cy="124" r="3.5"
-                fill="#34C1C6">
+                fill="#3FB950">
             <animate attributeName="opacity"
                      values="0.35;1;0.35"
                      dur="2.5s"
@@ -185,7 +185,7 @@ fill="none" stroke="#4493F8"
         
 
         <circle cx="275" cy="139" r="3.5"
-                fill="#34C1C6">
+                fill="#3FB950">
             <animate attributeName="opacity"
                      values="0.35;1;0.35"
                      dur="2.5s"

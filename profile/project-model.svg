@@ -8,25 +8,25 @@
     <defs>
         
 <linearGradient id="project-model-background" x1="0%" y1="0%" x2="100%" y2="100%">
-  <stop offset="0%" stop-color="#0B202B"/>
-  <stop offset="58%" stop-color="#102B38"/>
-  <stop offset="100%" stop-color="#0D1725"/>
+  <stop offset="0%" stop-color="#0F172A"/>
+  <stop offset="58%" stop-color="#0F172A"/>
+  <stop offset="100%" stop-color="#0F172A"/>
 </linearGradient>
 <linearGradient id="project-model-border" x1="0%" y1="0%" x2="100%" y2="0%">
-  <stop offset="0%" stop-color="#09627F"/>
-  <stop offset="100%" stop-color="#34C1C6"/>
+  <stop offset="0%" stop-color="#4493F8"/>
+  <stop offset="100%" stop-color="#3FB950"/>
 </linearGradient>
 <radialGradient id="project-model-glow" cx="100%" cy="0%" r="95%">
-  <stop offset="0%" stop-color="#197473" stop-opacity=".22"/>
-  <stop offset="58%" stop-color="#197473" stop-opacity=".07"/>
-  <stop offset="100%" stop-color="#197473" stop-opacity="0"/>
+  <stop offset="0%" stop-color="#4493F8" stop-opacity=".22"/>
+  <stop offset="58%" stop-color="#4493F8" stop-opacity=".07"/>
+  <stop offset="100%" stop-color="#4493F8" stop-opacity="0"/>
 </radialGradient>
 <linearGradient id="project-model-shine" x1="0%" y1="0%" x2="100%" y2="0%">
-  <stop offset="0%" stop-color="#8AF5EE" stop-opacity="0"/>
-  <stop offset="42%" stop-color="#8AF5EE" stop-opacity=".35"/>
-  <stop offset="50%" stop-color="#8AF5EE" stop-opacity="1"/>
-  <stop offset="58%" stop-color="#8AF5EE" stop-opacity=".35"/>
-  <stop offset="100%" stop-color="#8AF5EE" stop-opacity="0"/>
+  <stop offset="0%" stop-color="#3FB950" stop-opacity="0"/>
+  <stop offset="42%" stop-color="#3FB950" stop-opacity=".35"/>
+  <stop offset="50%" stop-color="#3FB950" stop-opacity="1"/>
+  <stop offset="58%" stop-color="#3FB950" stop-opacity=".35"/>
+  <stop offset="100%" stop-color="#3FB950" stop-opacity="0"/>
 </linearGradient>
 <clipPath id="project-model-clip">
   <rect x="0" y="0" width="100%" height="100%" rx="14"/>
@@ -48,7 +48,7 @@
     <text
         x="24"
         y="37"
-        fill="#8AF5EE"
+        fill="#3FB950"
         font-family="Consolas, 'Courier New', monospace"
         font-size="10"
         font-weight="600"
@@ -62,8 +62,8 @@
             width="73"
             height="21"
             rx="10.5"
-            fill="#102B38"
-            stroke="#34C1C6"
+            fill="#0F172A"
+            stroke="#3FB950"
             stroke-width="0.8"
         />
 
@@ -71,13 +71,13 @@
             cx="435"
             cy="32.5"
             r="3"
-            fill="#8AF5EE"
+            fill="#3FB950"
         />
 
         <text
             x="445"
             y="36"
-            fill="#8AF5EE"
+            fill="#3FB950"
             font-family="Consolas, 'Courier New', monospace"
             font-size="9"
             font-weight="600"
@@ -87,7 +87,7 @@
     <text
         x="24"
         y="82"
-        fill="#E5EEF2"
+        fill="#F0F6FC"
         font-family="Arial, Helvetica, sans-serif"
         font-size="24"
         font-weight="700"
@@ -96,7 +96,7 @@
     <text
         x="24"
         y="111"
-        fill="#94A3B8"
+        fill="#9198A1"
         font-family="Arial, Helvetica, sans-serif"
         font-size="12"
     >
@@ -118,8 +118,8 @@
             width="62"
             height="23"
             rx="11.5"
-            fill="#102B38"
-            stroke="#34C1C6"
+            fill="#0F172A"
+            stroke="#3FB950"
             stroke-width="0.8"
             opacity="0.95"
         />
@@ -128,7 +128,7 @@
             x="55.0"
             y="199.5"
             text-anchor="middle"
-            fill="#8AF5EE"
+            fill="#3FB950"
             font-family="Consolas, 'Courier New', monospace"
             font-size="10"
             font-weight="500"
@@ -143,8 +143,8 @@
             width="55"
             height="23"
             rx="11.5"
-            fill="#102B38"
-            stroke="#34C1C6"
+            fill="#0F172A"
+            stroke="#3FB950"
             stroke-width="0.8"
             opacity="0.95"
         />
@@ -153,7 +153,7 @@
             x="121.5"
             y="199.5"
             text-anchor="middle"
-            fill="#8AF5EE"
+            fill="#3FB950"
             font-family="Consolas, 'Courier New', monospace"
             font-size="10"
             font-weight="500"
@@ -168,8 +168,8 @@
             width="62"
             height="23"
             rx="11.5"
-            fill="#102B38"
-            stroke="#34C1C6"
+            fill="#0F172A"
+            stroke="#3FB950"
             stroke-width="0.8"
             opacity="0.95"
         />
@@ -178,7 +178,7 @@
             x="188.0"
             y="199.5"
             text-anchor="middle"
-            fill="#8AF5EE"
+            fill="#3FB950"
             font-family="Consolas, 'Courier New', monospace"
             font-size="10"
             font-weight="500"
@@ -193,8 +193,8 @@
             width="62"
             height="23"
             rx="11.5"
-            fill="#102B38"
-            stroke="#34C1C6"
+            fill="#0F172A"
+            stroke="#3FB950"
             stroke-width="0.8"
             opacity="0.95"
         />
@@ -203,7 +203,7 @@
             x="258.0"
             y="199.5"
             text-anchor="middle"
-            fill="#8AF5EE"
+            fill="#3FB950"
             font-family="Consolas, 'Courier New', monospace"
             font-size="10"
             font-weight="500"
@@ -218,8 +218,8 @@
             width="83"
             height="23"
             rx="11.5"
-            fill="#102B38"
-            stroke="#34C1C6"
+            fill="#0F172A"
+            stroke="#3FB950"
             stroke-width="0.8"
             opacity="0.95"
         />
@@ -228,7 +228,7 @@
             x="338.5"
             y="199.5"
             text-anchor="middle"
-            fill="#8AF5EE"
+            fill="#3FB950"
             font-family="Consolas, 'Courier New', monospace"
             font-size="10"
             font-weight="500"

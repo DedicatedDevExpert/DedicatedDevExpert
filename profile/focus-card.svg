@@ -87,7 +87,7 @@
     <text
         x="95"
         y="76"
-        fill="#F0F6FC"
+        fill="#0D1117"
         font-family="'Segoe UI', Inter, Roboto, Arial, sans-serif"
         font-size="18"
         font-weight="700"
@@ -97,7 +97,7 @@
     <text
         x="95"
         y="99"
-        fill="#F0F6FC"
+        fill="#0D1117"
         font-family="'Segoe UI', Inter, Roboto, Arial, sans-serif"
         font-size="12"
         font-weight="400"
@@ -107,7 +107,7 @@
     <text
         x="95"
         y="118"
-        fill="#F0F6FC"
+        fill="#0D1117"
         font-family="'Segoe UI', Inter, Roboto, Arial, sans-serif"
         font-size="12"
         font-weight="400"
@@ -117,7 +117,7 @@
     <text
         x="95"
         y="137"
-        fill="#F0F6FC"
+        fill="#0D1117"
         font-family="'Segoe UI', Inter, Roboto, Arial, sans-serif"
         font-size="12"
         font-weight="400"
