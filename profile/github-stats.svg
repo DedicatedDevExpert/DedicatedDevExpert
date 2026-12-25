@@ -14,7 +14,7 @@
 <rect x="1" y="1" width="898" height="698" rx="18" fill="url(#bg)" stroke="#197473"/>
 <text x="30" y="44" font-size="23" fill="#F1F5F9" font-weight="700">Painel de dados do GitHub</text>
 <text x="30" y="66" font-size="11" fill="#94A3B8" >@DedicatedDevExpert, dados, análise e engenharia</text>
-<text x="870" y="44" font-size="11" fill="#FBBF24" text-anchor="end">DEMONSTRAÇÃO: números fictícios</text>
+<text x="870" y="44" font-size="11" fill="#FBBF24" text-anchor="end"></text>
 <path d="M100 103H800" stroke="#1F4A5C" stroke-width="2"/>
 <path class="flow" d="M100 103H800" stroke="#5EEAD4" stroke-width="3" stroke-linecap="round"/>
 <rect x="30" y="87" width="141" height="32" rx="16" fill="#102B38" stroke="#27AAB0"/>
