@@ -121,8 +121,8 @@ def build_card():
         x=".5" y=".5"
         width="429" height="229"
         rx="12"
-        fill="#11131b"
-        stroke="#23273a"
+        fill="#151B23"
+        stroke="#3FB950"
     />
     """)
 
@@ -246,7 +246,7 @@ def build_card():
         svg_text(
             24, 70,
             "NLP",
-            25, "#e6e7ee", FONT_SANS,
+            25, "#F0F6FC", FONT_SANS,
             weight=800,
         )
     )
@@ -313,7 +313,7 @@ def build_card():
             svg_text(
                 24, y,
                 line,
-                14.5, "#b9bccb", FONT_SANS,
+                14.5, "#9198A1", FONT_SANS,
                 weight=400,
             )
         )
