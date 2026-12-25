@@ -1,14 +1,45 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg"
-     width="320" height="190"
-     viewBox="0 0 320 190"
-     role="img">
-  <title>Formação em Ciência de Dados</title>
-  
-    <defs>
-        <linearGradient id="card-bg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0B202B"/><stop offset="100%" stop-color="#102B38"/></linearGradient><linearGradient id="card-border" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#09627F"/><stop offset="100%" stop-color="#34C1C6"/></linearGradient><linearGradient id="card-accent" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#34C1C6"/><stop offset="100%" stop-color="#8AF5EE"/></linearGradient>
-    </defs>
+
+    <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="320"
+        height="190"
+        viewBox="0 0 320 190"
+        role="img"
+    >
+        <title>Formação em Ciência de Dados</title>
+
+        <defs>
+            
+    <linearGradient
+        id="card-bg"
+        x1="0%" y1="0%"
+        x2="100%" y2="0%"
+    >
+        <stop offset="0%" stop-color="#010409"/>
+        <stop offset="100%" stop-color="#151B23"/>
+    </linearGradient>
     
+    <linearGradient
+        id="card-border"
+        x1="0%" y1="0%"
+        x2="100%" y2="0%"
+    >
+        <stop offset="0%" stop-color="#3FB950"/>
+        <stop offset="100%" stop-color="#4493F8"/>
+    </linearGradient>
+    
+    <linearGradient
+        id="card-accent"
+        x1="0%" y1="0%"
+        x2="100%" y2="0%"
+    >
+        <stop offset="0%" stop-color="#3FB950"/>
+        <stop offset="100%" stop-color="#F0F6FC"/>
+    </linearGradient>
+    
+        </defs>
+
+        
     <rect width="320" height="190" rx="15"
           fill="url(#card-bg)"
           stroke="url(#card-border)" stroke-width="1.5"/>
@@ -19,22 +50,22 @@
     
 
     <circle cx="53" cy="67" r="27"
-            fill="#102B38" stroke="#09627F" stroke-width="1.5"/>
+            fill="#12333D" stroke="#3FB950" stroke-width="1.5"/>
 
     <path d="M34 63 L53 53 L72 63 L53 73 Z"
-          fill="none" stroke="#8AF5EE"
+          fill="none" stroke="#3FB950"
           stroke-width="2" stroke-linejoin="round"/>
 
     <path d="M41 67 V77 Q53 85 65 77 V67"
-          fill="none" stroke="#8AF5EE" stroke-width="2"/>
+          fill="none" stroke="#3FB950" stroke-width="2"/>
 
     <path d="M72 63 V76"
-          stroke="#8AF5EE" stroke-width="2"
+stroke="#4493F8" stroke-width="2"
           stroke-linecap="round"/>
     
 
     <circle cx="53" cy="67" r="31"
-            fill="none" stroke="#8AF5EE"
+fill="none" stroke="#4493F8"
             stroke-width="1" opacity="0">
         <animate attributeName="opacity"
                  values="0;0.5;0"
@@ -46,16 +77,43 @@
                  repeatCount="indefinite"/>
     </circle>
     
-<text x="95" y="48" fill="#8AF5EE" font-family="Consolas, 'Courier New', monospace" font-size="11" font-weight="700" text-anchor="start" >FORMAÇÃO</text>
-<text x="95" y="77" fill="#E5EEF2" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start" >Ciência de Dados</text>
+
+    <text
+        x="95"
+        y="48"
+        fill="#4493F8"
+        font-family="'JetBrains Mono', Consolas, monospace"
+        font-size="11"
+        font-weight="700"
+    >FORMAÇÃO</text>
+    
+
+    <text
+        x="95"
+        y="77"
+        fill="#F0F6FC"
+        font-family="'Segoe UI', Inter, Roboto, Arial, sans-serif"
+        font-size="19"
+        font-weight="700"
+    >Ciência de Dados</text>
+    
 
     <rect x="95" y="91" width="92" height="23"
-          rx="11.5" fill="#102B38"
-          stroke="#34C1C6" stroke-width="1"/>
+          rx="11.5" fill="#151B23"
+          stroke="#3FB950" stroke-width="1"/>
     
-<text x="108" y="107" fill="#8AF5EE" font-family="Consolas, 'Courier New', monospace" font-size="10" font-weight="700" text-anchor="start" >CONCLUÍDO</text>
 
-    <g stroke="#34C1C6" stroke-width="1.5" fill="none">
+    <text
+        x="108"
+        y="107"
+        fill="#1F6FEB"
+        font-family="'JetBrains Mono', Consolas, monospace"
+        font-size="10"
+        font-weight="700"
+    >CONCLUÍDO</text>
+    
+
+    <g stroke="#4493F8" stroke-width="1.5" fill="none">
         <path d="M35 145 L75 132 L115 151 L155 128 L195 143 L235 124 L275 139"
               opacity="0.55">
             <animate attributeName="stroke-dasharray"
@@ -67,7 +125,7 @@
     
 
         <circle cx="35" cy="145" r="3.5"
-                fill="#8AF5EE">
+                fill="#34C1C6">
             <animate attributeName="opacity"
                      values="0.35;1;0.35"
                      dur="2.5s"
@@ -77,7 +135,7 @@
         
 
         <circle cx="75" cy="132" r="3.5"
-                fill="#8AF5EE">
+                fill="#34C1C6">
             <animate attributeName="opacity"
                      values="0.35;1;0.35"
                      dur="2.5s"
@@ -87,7 +145,7 @@
         
 
         <circle cx="115" cy="151" r="3.5"
-                fill="#8AF5EE">
+                fill="#34C1C6">
             <animate attributeName="opacity"
                      values="0.35;1;0.35"
                      dur="2.5s"
@@ -97,7 +155,7 @@
         
 
         <circle cx="155" cy="128" r="3.5"
-                fill="#8AF5EE">
+                fill="#34C1C6">
             <animate attributeName="opacity"
                      values="0.35;1;0.35"
                      dur="2.5s"
@@ -107,7 +165,7 @@
         
 
         <circle cx="195" cy="143" r="3.5"
-                fill="#8AF5EE">
+                fill="#34C1C6">
             <animate attributeName="opacity"
                      values="0.35;1;0.35"
                      dur="2.5s"
@@ -117,7 +175,7 @@
         
 
         <circle cx="235" cy="124" r="3.5"
-                fill="#8AF5EE">
+                fill="#34C1C6">
             <animate attributeName="opacity"
                      values="0.35;1;0.35"
                      dur="2.5s"
@@ -127,7 +185,7 @@
         
 
         <circle cx="275" cy="139" r="3.5"
-                fill="#8AF5EE">
+                fill="#34C1C6">
             <animate attributeName="opacity"
                      values="0.35;1;0.35"
                      dur="2.5s"
@@ -135,5 +193,6 @@
                      repeatCount="indefinite"/>
         </circle>
         
+
+    </svg>
     
-</svg>
