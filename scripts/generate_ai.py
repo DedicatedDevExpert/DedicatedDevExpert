@@ -1,7 +1,7 @@
 
 from pathlib import Path
 
-from theme import COLORS, FONT_SANS, FONT_MONO, linear_gradient, svg_text, create_svg
+from scripts.theme import COLORS, FONT_SANS, FONT_MONO, linear_gradient, svg_text, create_svg
 
 
 WIDTH = 320
@@ -26,15 +26,15 @@ def build_card():
     # Ícone de inteligência artificial
     elements.append("""
     <circle cx="53" cy="67" r="27"
-            fill="#123D3D" stroke="#1F9BA1" stroke-width="1.5"/>
+            fill="#010409" stroke="#3FB950" stroke-width="1.5"/>
 
     <path d="M53 48 V86 M34 67 H72
              M40 54 L66 80 M66 54 L40 80"
-          stroke="#34C1C6" stroke-width="1.5"
+          stroke="#4493F8" stroke-width="1.5"
           opacity="0.65"/>
 
     <circle cx="53" cy="67" r="8"
-            fill="#0D1725" stroke="#72E6DE"
+            fill="#151B23" stroke="#1F6FEB"
             stroke-width="2"/>
     """)
 
@@ -61,7 +61,7 @@ def build_card():
     # Título
     elements.append(svg_text(
         95, 48, "PÓS-GRADUAÇÃO",
-        size=11, color="#72E6DE",
+        size=11, color="#F0F6FC",
         weight=700, font=FONT_MONO
     ))
 
@@ -74,19 +74,19 @@ def build_card():
     # Status
     elements.append("""
     <rect x="95" y="91" width="119" height="23"
-          rx="11.5" fill="#124747"
-          stroke="#1F9BA1" stroke-width="1"/>
+          rx="11.5" fill="#151B23"
+          stroke="#3FB950" stroke-width="1"/>
     """)
 
     elements.append(svg_text(
         107, 107, "EM ANDAMENTO",
-        size=10, color="#72E6DE",
+        size=10, color="#F0F6FC",
         weight=700, font=FONT_MONO
     ))
 
     # Circuitos decorativos na parte inferior
     elements.append("""
-    <g fill="none" stroke="#34C1C6"
+    <g fill="none" stroke="#4493F8"
        stroke-width="1.5" stroke-linecap="round">
 
         <path d="M30 145 H85 V132 H125"
@@ -115,7 +115,7 @@ def build_card():
         </path>
     </g>
 
-    <g fill="#72E6DE">
+    <g fill="#F0F6FC">
         <circle cx="125" cy="132" r="3"/>
         <circle cx="210" cy="151" r="3"/>
         <circle cx="250" cy="135" r="3"/>
@@ -128,9 +128,9 @@ def build_card():
 def generate():
 
     gradients = (
-        linear_gradient("card-bg", "#0B2631", "#14504D")
-        + linear_gradient("card-border", "#197473", "#34C1C6")
-        + linear_gradient("card-accent", "#197473", "#72E6DE")
+        linear_gradient("card-bg", "#0B2631", "#123D4B")
+        + linear_gradient("card-border", "#3FB950", "#4493F8")
+        + linear_gradient("card-accent", "#3FB950", "#F0F6FC")
     )
 
     svg = create_svg(

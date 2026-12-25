@@ -13,19 +13,74 @@ from html import escape
 # ==========================================
 
 COLORS = {
-    "background": "#0A0F1A",
-    "panel": "#0D1725",
-    "panel_secondary": "#12333D",
-    "border": "#197473",
+    "background": "#010409",
+    "panel": "#0D1117",
+    "panel_secondary": "#151B23",
+    "border": "#3FB950",
 
-    "petroleum": "#09627F",
-    "teal": "#197473",
-    "turquoise_dark": "#0F8999",
-    "turquoise": "#1F9BA1",
-    "turquoise_light": "#34C1C6",
+    "petroleum": "#010409",
+    "teal": "#3FB950",
+    "turquoise_dark": "#010409",
+    "turquoise": "#1F6FEB",
+    "turquoise_light": "#4493F8",
 
-    "text": "#E2E8F0",
-    "muted": "#94A3B8",
+    "text": "#F0F6FC",
+    "muted": "#9198A1",
+
+    "violet": {
+        "accent": "#A78BF0",
+        "shine": "#BD93F9",
+        "deep": "#6B46C1",
+        "mid": "#8B5CF6",
+    },
+    "cyan": {
+        "accent": "#22D3EE",
+        "shine": "#38BDF8",
+        "deep": "#0891B2",
+        "mid": "#06B6D4",
+    },
+    "blue": {
+        "accent": "#3B82F6",
+        "shine": "#60A5FA",
+        "deep": "#1D4ED8",
+        "mid": "#93C5FD",
+    },
+    "petroleum": {
+        "accent": "#0F172A",
+        "shine": "#1E293B",
+        "deep": "#020617",
+        "mid": "#1E293B",
+    },
+    "pink": {
+        "accent": "#EC4899",
+        "shine": "#F472B6",
+        "deep": "#DB2777",
+        "mid": "#F87171",
+    },
+    "lime": {
+        "accent": "#A3E635",
+        "shine": "#BBF7D0",
+        "deep": "#65D300",
+        "mid": "#84CC16",
+    },
+    "coral": {
+        "accent": "#F87171",
+        "shine": "#FEA5A5",
+        "deep": "#EF4444",
+        "mid": "#F87171",
+    },
+    "indigo": {
+        "accent": "#6366F1",
+        "shine": "#818CF8",
+        "deep": "#4F46E5",
+        "mid": "#A5F3FC",
+    },
+    "amber": {
+        "accent": "#F59E0B",
+        "shine": "#FBBF24",
+        "deep": "#D97706",
+        "mid": "#FBBF24",
+    },
 }
 
 
@@ -47,6 +102,15 @@ FONT_MONO = (
 # ==========================================
 # 3. GRADIENTES
 # ==========================================
+
+
+def get_palette(name):
+    """Retorna uma paleta de cores pelo nome."""
+    palettes = COLORS.get(name)
+    if palettes and isinstance(palettes, dict):
+        return palettes
+    return COLORS
+
 
 def linear_gradient(
     gradient_id,

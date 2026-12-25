@@ -35,13 +35,13 @@ TERMINAL_OUTPUT = PROFILE_DIR / "terminal-card.svg"
 WIDTH = 1000
 HEIGHT = 310
 
-BACKGROUND = "#050505"
-TERMINAL_PANEL = "#080D13"
-TITLE_BAR = "#111820"
+BACKGROUND = "#010409"
+TERMINAL_PANEL = "#0D1117"
+TITLE_BAR = "#151B23"
 
-TEXT_COLOR = "#E2E8F0"
-MUTED_COLOR = "#94A3B8"
-PROMPT_COLOR = "#34C1C6"
+TEXT_COLOR = "#F0F6FC"
+MUTED_COLOR = "#9198A1"
+PROMPT_COLOR = "#3FB950"
 
 
 # ==========================================
@@ -98,7 +98,7 @@ def build_terminal_header():
     <text
         x="500" y="26"
         text-anchor="middle"
-        fill="#94A3B8"
+        fill="#9198A1"
         font-family="Consolas, monospace"
         font-size="12"
         font-weight="600"
@@ -145,7 +145,7 @@ def build_prompt():
             205, 85,
             "MINGW64",
             size=15,
-            color="#1F9BA1",
+            color="#3FB950",
             weight=700,
             font=FONT_MONO,
         )
@@ -290,7 +290,7 @@ def build_cursor():
         width="9"
         height="19"
         rx="1"
-        fill="#34C1C6"
+        fill="#3FB950"
     >
         <animate
             attributeName="opacity"

@@ -83,7 +83,7 @@ def build_data_panel():
         width="345" height="195"
         rx="16"
         fill="url(#panel-gradient)"
-        stroke="#197473"
+        stroke="#3FB950"
         stroke-opacity="0.55"
     />
     """)
@@ -106,7 +106,7 @@ def build_data_panel():
         <line
             x1="635" y1="{y}"
             x2="930" y2="{y}"
-            stroke="#94A3B8"
+            stroke="#9198A1"
             stroke-opacity="0.15"
         />
         """)
@@ -143,7 +143,7 @@ def build_data_panel():
             895,80
         "
         fill="none"
-        stroke="#34C1C6"
+        stroke="#4493F8"
         stroke-width="2.5"
         stroke-linecap="round"
         stroke-linejoin="round"
@@ -165,7 +165,7 @@ def build_data_panel():
         <circle
             cx="{x}" cy="{y}"
             r="3.5"
-            fill="#34C1C6"
+            fill="#4493F8"
         />
         """)
 

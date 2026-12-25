@@ -9,7 +9,7 @@ from xml.sax.saxutils import escape
 USER = os.getenv("GH_USER", "DedicatedDevExpert")
 OUT = "github-stats.svg"
 LEVELS = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"]
-COLORS = ["#16293A", "#0E5F7A", "#197F80", "#27AAB0", "#5EEAD4"]
+COLORS = ["#010409", "#0D1117", "#151B23", "#3FB950", "#4493F8"]
 QUERY = """query($login:String!,$after:String){user(login:$login){
  followers{totalCount}
  contributionsCollection{contributionCalendar{weeks{contributionDays{date contributionCount contributionLevel}}}}
@@ -55,7 +55,7 @@ def demo():
     return dict(weeks=weeks, langs=Counter({"Python": 12, "Jupyter Notebook": 8, "SQL": 5, "R": 2, "Shell": 1}),
                 repos=28, stars=40, followers=15)
 
-def text(x, y, s, size=11, color="#94A3B8", extra=""):
+def text(x, y, s, size=11, color="#9198A1", extra=""):
     return f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" {extra}>{escape(str(s))}</text>'
 
 def build(data, is_demo):
@@ -74,18 +74,18 @@ def build(data, is_demo):
         current += 1
 
     bold = 'font-weight="700"'
-    o = [text(30, 44, "Painel de dados do GitHub", 23, "#F1F5F9", bold),
+    o = [text(30, 44, "Painel de dados do GitHub", 23, "#F0F6FC", bold),
          text(30, 66, f"@{USER}, dados, análise e engenharia"),
          text(870, 44, "DEMONSTRAÇÃO: números fictícios" if is_demo else f"Atualizado em {date.today():%d/%m/%Y}",
-              11, "#FBBF24" if is_demo else "#5EEAD4", 'text-anchor="end"')]
+              11, "#FBBF24" if is_demo else "#1F6FEB", 'text-anchor="end"')]
 
     # pipeline de dados animado
-    o.append('<path d="M100 103H800" stroke="#1F4A5C" stroke-width="2"/>')
-    o.append('<path class="flow" d="M100 103H800" stroke="#5EEAD4" stroke-width="3" stroke-linecap="round"/>')
+    o.append('<path d="M100 103H800" stroke="#3FB950" stroke-width="2"/>')
+    o.append('<path class="flow" d="M100 103H800" stroke="#1F6FEB" stroke-width="3" stroke-linecap="round"/>')
     for i, name in enumerate(["Coletar", "Transformar", "Analisar", "Visualizar"]):
         x = 30 + i * 233
-        o.append(f'<rect x="{x}" y="87" width="141" height="32" rx="16" fill="#102B38" stroke="#27AAB0"/>')
-        o.append(text(x + 70.5, 108, name, 12, "#E2E8F0", 'text-anchor="middle"'))
+        o.append(f'<rect x="{x}" y="87" width="141" height="32" rx="16" fill="#010409" stroke="#3FB950"/>')
+        o.append(text(x + 70.5, 108, name, 12, "#9198A1", 'text-anchor="middle"'))
 
     kpis = [("Contribuições em 12 meses", total), ("Dias ativos", active), ("Sequência atual", current),
             ("Maior sequência", best), ("Repositórios públicos", data["repos"]),
@@ -93,11 +93,11 @@ def build(data, is_demo):
     for i, (label, value) in enumerate(kpis):
         x = 30 + i * 121
         o.append(f'<g class="in" style="animation-delay:{i*.08:.2f}s">'
-                 + text(x, 160, f"{value:,}".replace(",", "."), 27, "#5EEAD4", bold)
+                 + text(x, 160, f"{value:,}".replace(",", "."), 27, "#1F6FEB", bold)
                  + text(x, 179, label.replace(" em 12 meses", " no ano"), 9) + "</g>")
 
     # calendário
-    o.append(text(30, 220, "Atividade diária", 14, "#F1F5F9", bold))
+    o.append(text(30, 220, "Atividade diária", 14, "#F0F6FC", bold))
     for row, name in ((1, "Seg"), (3, "Qua"), (5, "Sex")):
         o.append(text(30, 249 + row * 14, name, 9))
     months = "Jan Fev Mar Abr Mai Jun Jul Ago Set Out Nov Dez".split()
@@ -117,13 +117,13 @@ def build(data, is_demo):
         o.append("</g>")
 
     # tendência semanal
-    o.append(text(30, 375, "Tendência semanal", 14, "#F1F5F9", bold))
+    o.append(text(30, 375, "Tendência semanal", 14, "#F0F6FC", bold))
     sums = [sum(c for _, c, _ in w) for w in data["weeks"]]
     top = max(sums) or 1
     pts = [(30 + i * 840 / max(len(sums) - 1, 1), 470 - v / top * 75) for i, v in enumerate(sums)]
     line = "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in pts)
     o.append(f'<path class="in" d="{line} L870 470 L30 470Z" fill="url(#area)"/>')
-    o.append(f'<path class="draw" pathLength="1" d="{line}" fill="none" stroke="#5EEAD4" stroke-width="2" stroke-linejoin="round"/>')
+    o.append(f'<path class="draw" pathLength="1" d="{line}" fill="none" stroke="#1F6FEB" stroke-width="2" stroke-linejoin="round"/>')
     o.append(text(870, 375, f"pico: {top} em uma semana", 10, extra='text-anchor="end"'))
 
     def bar(x, y, w, delay, color):
@@ -137,15 +137,15 @@ def build(data, is_demo):
         by_day[d.weekday()] += c
     for i, name in enumerate("Seg Ter Qua Qui Sex Sáb Dom".split()):
         y = 524 + i * 21
-        o += [text(30, y + 9, name, 10), bar(68, y, by_day[i] / (max(by_day) or 1) * 300, i * .08, "#27AAB0"),
+        o += [text(30, y + 9, name, 10), bar(68, y, by_day[i] / (max(by_day) or 1) * 300, i * .08, "#3FB950"),
               text(420, y + 9, by_day[i], 10, "#E2E8F0", 'text-anchor="end"')]
 
     # linguagens
-    o.append(text(480, 508, "Linguagem principal dos repositórios", 14, "#F1F5F9", bold))
+    o.append(text(480, 508, "Linguagem principal dos repositórios", 14, "#F0F6FC", bold))
     n = sum(data["langs"].values())
     for i, (name, qty) in enumerate(data["langs"].most_common(5)):
         y = 524 + i * 29
-        o += [text(480, y + 8, name, 10, "#E2E8F0"), text(870, y + 8, f"{qty/n:.0%}", 10, extra='text-anchor="end"'),
+        o += [text(480, y + 8, name, 10, "#9198A1"), text(870, y + 8, f"{qty/n:.0%}", 10, extra='text-anchor="end"'),
               bar(480, y + 13, qty / n * 390, i * .1, COLORS[4 - min(i, 3)])]
     if not n:
         o.append(text(480, 535, "Nenhuma linguagem detectada ainda."))
@@ -162,9 +162,9 @@ def build(data, is_demo):
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}"""
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700" viewBox="0 0 900 700" role="img">\n'
             f'<title>Estatísticas do GitHub de {escape(USER)}</title>\n<style>{css}</style>\n'
-            '<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0D1725"/><stop offset="1" stop-color="#102B38"/></linearGradient>'
-            '<linearGradient id="area" x2="0" y2="1"><stop stop-color="#34C1C6" stop-opacity=".35"/><stop offset="1" stop-color="#34C1C6" stop-opacity="0"/></linearGradient></defs>\n'
-            '<rect x="1" y="1" width="898" height="698" rx="18" fill="url(#bg)" stroke="#197473"/>\n'
+            '<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0D1725"/><stop offset="1" stop-color="#151B23"/></linearGradient>'
+            '<linearGradient id="area" x2="0" y2="1"><stop stop-color="#4493F6" stop-opacity=".35"/><stop offset="1" stop-color="#4493F8" stop-opacity="0"/></linearGradient></defs>\n'
+            '<rect x="1" y="1" width="898" height="698" rx="18" fill="url(#bg)" stroke="#3FB950"/>\n'
             + "\n".join(o) + "\n</svg>\n")
 
 if __name__ == "__main__":

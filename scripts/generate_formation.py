@@ -1,7 +1,7 @@
 
 from pathlib import Path
 
-from theme import COLORS, FONT_SANS, FONT_MONO, linear_gradient, svg_text, create_svg
+from scripts.theme import COLORS, FONT_SANS, FONT_MONO, linear_gradient, svg_text, create_svg
 
 
 WIDTH = 320
@@ -29,24 +29,24 @@ def build_card():
     # Ícone de formação
     elements.append("""
     <circle cx="53" cy="67" r="27"
-            fill="#12333D" stroke="#1F9BA1" stroke-width="1.5"/>
+            fill="#12333D" stroke="#3FB950" stroke-width="1.5"/>
 
     <path d="M34 63 L53 53 L72 63 L53 73 Z"
-          fill="none" stroke="#34C1C6"
+          fill="none" stroke="#3FB950"
           stroke-width="2" stroke-linejoin="round"/>
 
     <path d="M41 67 V77 Q53 85 65 77 V67"
-          fill="none" stroke="#34C1C6" stroke-width="2"/>
+          fill="none" stroke="#3FB950" stroke-width="2"/>
 
     <path d="M72 63 V76"
-          stroke="#34C1C6" stroke-width="2"
+stroke="#4493F8" stroke-width="2"
           stroke-linecap="round"/>
     """)
 
     # Brilho pulsante no ícone
     elements.append("""
     <circle cx="53" cy="67" r="31"
-            fill="none" stroke="#34C1C6"
+fill="none" stroke="#4493F8"
             stroke-width="1" opacity="0">
         <animate attributeName="opacity"
                  values="0;0.5;0"
@@ -62,7 +62,7 @@ def build_card():
     # Título
     elements.append(svg_text(
         95, 48, "FORMAÇÃO",
-        size=11, color="#34C1C6",
+        size=11, color="#4493F8",
         weight=700, font=FONT_MONO
     ))
 
@@ -75,19 +75,19 @@ def build_card():
     # Status
     elements.append("""
     <rect x="95" y="91" width="92" height="23"
-          rx="11.5" fill="#123D3B"
-          stroke="#197473" stroke-width="1"/>
+          rx="11.5" fill="#151B23"
+          stroke="#3FB950" stroke-width="1"/>
     """)
 
     elements.append(svg_text(
         108, 107, "CONCLUÍDO",
-        size=10, color="#65D6C5",
+        size=10, color="#1F6FEB",
         weight=700, font=FONT_MONO
     ))
 
     # Elementos gráficos: pontos de dados
     elements.append("""
-    <g stroke="#34C1C6" stroke-width="1.5" fill="none">
+    <g stroke="#4493F8" stroke-width="1.5" fill="none">
         <path d="M35 145 L75 132 L115 151 L155 128 L195 143 L235 124 L275 139"
               opacity="0.55">
             <animate attributeName="stroke-dasharray"
@@ -122,9 +122,9 @@ def build_card():
 def generate():
 
     gradients = (
-        linear_gradient("card-bg", "#0A1B2B", "#123D4B")
-        + linear_gradient("card-border", "#09627F", "#34C1C6")
-        + linear_gradient("card-accent", "#09627F", "#34C1C6")
+        linear_gradient("card-bg", "#010409", "#151B23")
+        + linear_gradient("card-border", "#3FB950", "#4493F8")
+        + linear_gradient("card-accent", "#3FB950", "#F0F6FC")
     )
 
     svg = create_svg(
