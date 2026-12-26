@@ -1,0 +1,24 @@
+name: Atualizar gráfico 3D
+on:
+  schedule:
+    - cron: "17 3,9,15,21 * * *"   # 00:17, 06:17, 12:17 e 18:17 em Brasília
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python gerar_github_3d.py
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN || github.token }}
+      - name: Salvar se mudou
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add github-activity-3d.svg
+          git diff --cached --quiet || (git commit -m "Atualiza gráfico 3D" && git push)
