@@ -1,85 +1,70 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg"
-     width="1000" height="310"
-     viewBox="0 0 1000 310"
-     role="img">
-  <title>Git Bash - Terminal de Marcos Oliveira</title>
-  <defs><linearGradient id="terminal-border" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#4493F8"/><stop offset="100%" stop-color="#3FB950"/></linearGradient></defs>
-    <rect
-        x="1" y="1"
-        width="998"
-        height="308"
-        rx="14"
-        fill="#0F172A"
-        stroke="url(#terminal-border)"
-        stroke-width="2"
-    />
-    
-    <rect
-        x="3" y="39"
-        width="994"
-        height="268"
-        rx="10"
-        fill="#0F172A"
-    />
-    
-    <rect
-        x="2" y="2"
-        width="996" height="38"
-        rx="12"
-        fill="#0F172A"
-    />
-    
-        <circle
-            cx="25" cy="21"
-            r="5"
-            fill="#EF4444"
-        />
-        
-        <circle
-            cx="43" cy="21"
-            r="5"
-            fill="#F59E0B"
-        />
-        
-        <circle
-            cx="61" cy="21"
-            r="5"
-            fill="#3FB950"
-        />
-        
-    <text
-        x="500" y="26"
-        text-anchor="middle"
-fill="#9198A1"
-        font-family="Consolas, monospace"
-        font-size="12"
-        font-weight="600"
-    >MINGW64 — GIT BASH</text>
-    <text x="925" y="26" fill="#3FB950" font-family="Consolas, 'Courier New', monospace" font-size="10" font-weight="600" text-anchor="start" >TERMINAL</text>
-    <line
-        x1="3" y1="41"
-        x2="997" y2="41"
-        stroke="#197473"
-        stroke-opacity="0.45"
-    />
-    <text x="30" y="85" fill="#3FB950" font-family="Consolas, 'Courier New', monospace" font-size="15" font-weight="700" text-anchor="start" >marcos@data-lab</text><text x="205" y="85" fill="#197473" font-family="Consolas, 'Courier New', monospace" font-size="15" font-weight="700" text-anchor="start" >MINGW64</text><text x="295" y="85" fill="#E5EEF2" font-family="Consolas, 'Courier New', monospace" font-size="15" font-weight="600" text-anchor="start" >~/projeto_meu_git</text><text x="490" y="85" fill="#3FB950" font-family="Consolas, 'Courier New', monospace" font-size="15" font-weight="700" text-anchor="start" >(main)</text><text x="30" y="125" fill="#3FB950" font-family="Consolas, 'Courier New', monospace" font-size="15" font-weight="700" text-anchor="start" >$</text><text x="55" y="125" fill="#E5EEF2" font-family="Consolas, 'Courier New', monospace" font-size="15" font-weight="600" text-anchor="start" >python --version</text><text x="30" y="153" fill="#94A3B8" font-family="Consolas, 'Courier New', monospace" font-size="14" font-weight="400" text-anchor="start" >Python 3.12</text><text x="30" y="193" fill="#3FB950" font-family="Consolas, 'Courier New', monospace" font-size="15" font-weight="700" text-anchor="start" >$</text><text x="55" y="193" fill="#E5EEF2" font-family="Consolas, 'Courier New', monospace" font-size="15" font-weight="600" text-anchor="start" >git branch --show-current</text><text x="30" y="221" fill="#94A3B8" font-family="Consolas, 'Courier New', monospace" font-size="14" font-weight="400" text-anchor="start" >main</text><text x="30" y="270" fill="#3FB950" font-family="Consolas, 'Courier New', monospace" font-size="16" font-weight="700" text-anchor="start" >$</text>
-    <rect
-        x="52"
-        y="253"
-        width="9"
-        height="19"
-        rx="1"
-        fill="#3FB950"
-    >
-        <animate
-            attributeName="opacity"
-            values="1;0;1"
-            keyTimes="0;0.5;1"
-            calcMode="discrete"
-            dur="1s"
-            repeatCount="indefinite"
-        />
-    </rect>
-    
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="267" viewBox="0 0 1000 267" role="img" xmlns:c2pa="http://c2pa.org/manifest">
+<title>Git Bash - Terminal de Marcos Oliveira</title>
+<clipPath id="janela"><rect width="1000" height="267" rx="8"/></clipPath>
+<g clip-path="url(#janela)">
+<rect width="1000" height="267" fill="#000000"/>
+<rect width="1000" height="34" fill="#202020"/>
+<rect x="10" y="9.0" width="16" height="16" rx="2" fill="#000" stroke="#888"/><path d="M13 13.0l4 3-4 3" fill="none" stroke="#3AE23A" stroke-width="1.5"/><path d="M18 21.0h5" stroke="#E6E6E6" stroke-width="1.5"/>
+<text x="34" y="21.0" fill="#E6E6E6" font-family="'Segoe UI', Arial, sans-serif" font-size="12">MINGW64:/c/Users/marcos/projeto_meu_git</text>
+<g stroke="#E6E6E6" stroke-width="1" fill="none"><path d="M881 17.0h10"/><rect x="927" y="12.0" width="10" height="10"/><path d="M973 12.0l10 10m0-10l-10 10"/></g>
+<g font-family="'Lucida Console', Consolas, 'DejaVu Sans Mono', 'Courier New', monospace" font-size="15">
+<text x="14 23 32 41 50 59 68 77 86 95 104 113 122 131 140" y="58" fill="#3AE23A" xml:space="preserve">marcos@data-lab</text>
+<text x="158 167 176 185 194 203 212" y="58" fill="#D75FD7" xml:space="preserve">MINGW64</text>
+<text x="230 239 248 257 266 275 284 293 302 311 320 329 338 347 356 365 374" y="58" fill="#D7D700" xml:space="preserve">~/projeto_meu_git</text>
+<text x="392 401 410 419 428 437" y="58" fill="#00D7D7" xml:space="preserve">(main)</text>
+<text x="14" y="79" fill="#D0D0D0" xml:space="preserve">$</text>
+<text x="32" y="79" fill="#D0D0D0" xml:space="preserve">p<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.0832" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="41" y="79" fill="#D0D0D0" xml:space="preserve">y<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.0907" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="50" y="79" fill="#D0D0D0" xml:space="preserve">t<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.0983" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="59" y="79" fill="#D0D0D0" xml:space="preserve">h<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.1059" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="68" y="79" fill="#D0D0D0" xml:space="preserve">o<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.1134" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="77" y="79" fill="#D0D0D0" xml:space="preserve">n<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.1210" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="95" y="79" fill="#D0D0D0" xml:space="preserve">-<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.1361" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="104" y="79" fill="#D0D0D0" xml:space="preserve">-<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.1437" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="113" y="79" fill="#D0D0D0" xml:space="preserve">v<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.1512" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="122" y="79" fill="#D0D0D0" xml:space="preserve">e<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.1588" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="131" y="79" fill="#D0D0D0" xml:space="preserve">r<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.1664" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="140" y="79" fill="#D0D0D0" xml:space="preserve">s<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.1739" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="149" y="79" fill="#D0D0D0" xml:space="preserve">i<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.1815" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="158" y="79" fill="#D0D0D0" xml:space="preserve">o<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.1890" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="167" y="79" fill="#D0D0D0" xml:space="preserve">n<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.1966" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="14 23 32 41 50 59 68 77 86 95 104" y="100" fill="#D0D0D0" xml:space="preserve">Python 3.12<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.2297" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="14 23 32 41 50 59 68 77 86 95 104 113 122 131 140" y="142" fill="#3AE23A" xml:space="preserve">marcos@data-lab<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.2297" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="158 167 176 185 194 203 212" y="142" fill="#D75FD7" xml:space="preserve">MINGW64<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.2297" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="230 239 248 257 266 275 284 293 302 311 320 329 338 347 356 365 374" y="142" fill="#D7D700" xml:space="preserve">~/projeto_meu_git<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.2297" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="392 401 410 419 428 437" y="142" fill="#00D7D7" xml:space="preserve">(main)<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.2297" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="14" y="163" fill="#D0D0D0" xml:space="preserve">$<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.2297" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="32" y="163" fill="#D0D0D0" xml:space="preserve">g<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.3223" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="41" y="163" fill="#D0D0D0" xml:space="preserve">i<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.3299" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="50" y="163" fill="#D0D0D0" xml:space="preserve">t<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.3374" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="68" y="163" fill="#D0D0D0" xml:space="preserve">b<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.3526" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="77" y="163" fill="#D0D0D0" xml:space="preserve">r<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.3601" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="86" y="163" fill="#D0D0D0" xml:space="preserve">a<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.3677" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="95" y="163" fill="#D0D0D0" xml:space="preserve">n<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.3752" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="104" y="163" fill="#D0D0D0" xml:space="preserve">c<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.3828" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="113" y="163" fill="#D0D0D0" xml:space="preserve">h<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.3904" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="131" y="163" fill="#D0D0D0" xml:space="preserve">-<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.4055" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="140" y="163" fill="#D0D0D0" xml:space="preserve">-<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.4130" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="149" y="163" fill="#D0D0D0" xml:space="preserve">s<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.4206" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="158" y="163" fill="#D0D0D0" xml:space="preserve">h<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.4282" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="167" y="163" fill="#D0D0D0" xml:space="preserve">o<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.4357" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="176" y="163" fill="#D0D0D0" xml:space="preserve">w<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.4433" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="185" y="163" fill="#D0D0D0" xml:space="preserve">-<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.4509" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="194" y="163" fill="#D0D0D0" xml:space="preserve">c<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.4584" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="203" y="163" fill="#D0D0D0" xml:space="preserve">u<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.4660" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="212" y="163" fill="#D0D0D0" xml:space="preserve">r<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.4735" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="221" y="163" fill="#D0D0D0" xml:space="preserve">r<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.4811" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="230" y="163" fill="#D0D0D0" xml:space="preserve">e<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.4887" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="239" y="163" fill="#D0D0D0" xml:space="preserve">n<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.4962" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="248" y="163" fill="#D0D0D0" xml:space="preserve">t<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.5038" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="14 23 32 41" y="184" fill="#D0D0D0" xml:space="preserve">main<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.5369" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="14 23 32 41 50 59 68 77 86 95 104 113 122 131 140" y="226" fill="#3AE23A" xml:space="preserve">marcos@data-lab<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.5369" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="158 167 176 185 194 203 212" y="226" fill="#D75FD7" xml:space="preserve">MINGW64<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.5369" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="230 239 248 257 266 275 284 293 302 311 320 329 338 347 356 365 374" y="226" fill="#D7D700" xml:space="preserve">~/projeto_meu_git<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.5369" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="392 401 410 419 428 437" y="226" fill="#00D7D7" xml:space="preserve">(main)<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.5369" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<text x="14" y="247" fill="#D0D0D0" xml:space="preserve">$<animate attributeName="opacity" values="0;1" keyTimes="0.0000;0.5369" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/></text>
+<rect x="32" y="234" width="9" height="17" fill="#D0D0D0"><animate attributeName="x" values="32;41;50;59;68;77;86;95;104;113;122;131;140;149;158;167;176;14;32;41;50;59;68;77;86;95;104;113;122;131;140;149;158;167;176;185;194;203;212;221;230;239;248;257;14;32" keyTimes="0.0000;0.0832;0.0907;0.0983;0.1059;0.1134;0.1210;0.1285;0.1361;0.1437;0.1512;0.1588;0.1664;0.1739;0.1815;0.1890;0.1966;0.2297;0.2297;0.3223;0.3299;0.3374;0.3450;0.3526;0.3601;0.3677;0.3752;0.3828;0.3904;0.3979;0.4055;0.4130;0.4206;0.4282;0.4357;0.4433;0.4509;0.4584;0.4660;0.4735;0.4811;0.4887;0.4962;0.5038;0.5369;0.5369" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/><animate attributeName="y" values="66;66;66;66;66;66;66;66;66;66;66;66;66;66;66;66;66;87;150;150;150;150;150;150;150;150;150;150;150;150;150;150;150;150;150;150;150;150;150;150;150;150;150;150;171;234" keyTimes="0.0000;0.0832;0.0907;0.0983;0.1059;0.1134;0.1210;0.1285;0.1361;0.1437;0.1512;0.1588;0.1664;0.1739;0.1815;0.1890;0.1966;0.2297;0.2297;0.3223;0.3299;0.3374;0.3450;0.3526;0.3601;0.3677;0.3752;0.3828;0.3904;0.3979;0.4055;0.4130;0.4206;0.4282;0.4357;0.4433;0.4509;0.4584;0.4660;0.4735;0.4811;0.4887;0.4962;0.5038;0.5369;0.5369" calcMode="discrete" dur="10.58s" repeatCount="indefinite"/><animate attributeName="fill-opacity" values="1;0" keyTimes="0;0.5" calcMode="discrete" dur="1s" repeatCount="indefinite"/></rect>
+</g></g>
+<rect x="0.5" y="0.5" width="999" height="266" rx="8" fill="none" stroke="#3A3A3A"/>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo5MTk0M2E0Mi04ODBhLTQ3NzgtYTcyNi04ZGM0NjUxYjJmZDEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaM8JMN32Um1fRYOZzzv7VBkAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDozZTg0YzRkOS0zZDBhLTRiODItYmI1Mi0yYTI4YWRlMWUxNWFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo+y5Fvfv7MpgYb8JidyHaFQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggxQjiUmJ6ZT4N0qGdCLuhJl/UtTzd5Br6Hu2IkHi/vFakZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaI1CqIbfTqWQFhiU1AHXwNoAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIHgNJ965kNUS8848+coRtHEEGTYx2aqSeHRspQcDNGZkZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTQZZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjkxOTQzYTQyLTg4MGEtNDc3OC1hNzI2LThkYzQ2NTFiMmZkMS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjViNTZkOGQyLThkMDAtNDg2OS05NTU4LWJiYTkwOWU3NWM0ZnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDFCOJSYnplPg3SoZ0Iu6EmX9S1PN3kGvoe7YiQeL+8VqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggO6SF+onhYfELFGC2m5eN/fDjQm0gfDGG2PxSOhYvOISiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggOPP/bZzuhWxrUpRkl51huchsAOyozpE0UkwRlbr+ZNR0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQA1uCShJt1XVRvGLYiHv0F6ksxzFSKAFLe6J0qVNk1HtOSkbvTOoXf3Qg8zyVxOR+cMWGpFZMhP/sCsFVuP8+Ks=</c2pa:manifest></metadata></svg>
