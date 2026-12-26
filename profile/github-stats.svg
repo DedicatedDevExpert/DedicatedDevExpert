@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700" viewBox="0 0 900 700" role="img">
+<title>Estatísticas do GitHub de DedicatedDevExpert</title>
+<style>text{font-family:'Segoe UI',Ubuntu,Arial,sans-serif}
+.in{animation:in .6s ease both}
+.grow{transform-box:fill-box;transform-origin:left;animation:grow 1s ease-out both}
+.draw{stroke-dasharray:1;animation:draw 2.5s ease-out both}
+.flow{stroke-dasharray:2 68;animation:flow 1.6s linear infinite}
+@keyframes in{from{opacity:0}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes flow{to{stroke-dashoffset:-70}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs><linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#010409" /><stop offset="52%" stop-color="#0D1117" /><stop offset="100%" stop-color="#151B23" /></linearGradient><linearGradient id="area" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#1F6FEB" stop-opacity="0.38" /><stop offset="55%" stop-color="#238636" stop-opacity="0.18" /><stop offset="100%" stop-color="#1F6FEB" stop-opacity="0" /></linearGradient><linearGradient id="flow-gradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1F6FEB" /><stop offset="50%" stop-color="#4493F8" /><stop offset="100%" stop-color="#3FB950" /></linearGradient><linearGradient id="metric-gradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4493F8" /><stop offset="55%" stop-color="#1F6FEB" /><stop offset="100%" stop-color="#3FB950" /></linearGradient><linearGradient id="bar-gradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1F6FEB" /><stop offset="100%" stop-color="#3FB950" /></linearGradient><linearGradient id="lang-gradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#3FB950" /><stop offset="100%" stop-color="#1F6FEB" /></linearGradient><linearGradient id="level-0" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0D1117" /><stop offset="100%" stop-color="#151B23" /></linearGradient><linearGradient id="level-1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1F6FEB" /><stop offset="100%" stop-color="#4493F8" /></linearGradient><linearGradient id="level-2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#238636" /><stop offset="100%" stop-color="#3FB950" /></linearGradient><linearGradient id="level-3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1F6FEB" /><stop offset="55%" stop-color="#238636" /><stop offset="100%" stop-color="#3FB950" /></linearGradient><linearGradient id="level-4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#D29922" /><stop offset="100%" stop-color="#F0F6FC" /></linearGradient></defs>
+<rect x="1" y="1" width="898" height="698" rx="18" fill="url(#bg)" stroke="#3D444D" />
+<text x="30" y="44" font-size="23" fill="#F0F6FC" font-weight="700">Painel de dados do GitHub</text>
+<text x="30" y="66" font-size="11" fill="#9198A1">@DedicatedDevExpert, dados, análise e engenharia</text>
+<text x="870" y="44" font-size="11" fill="#D29922" text-anchor="end">"</text>
+<path d="M100 103H800" stroke="#212830" stroke-width="2" />
+<path class="flow" d="M100 103H800" stroke="url(#flow-gradient)" stroke-width="3" stroke-linecap="round" />
+<rect x="30" y="87" width="141" height="32" rx="16" fill="#010409" stroke="#1F6FEB" />
+<text x="100.5" y="108" font-size="12" fill="#F0F6FC" text-anchor="middle">Coletar</text>
+<rect x="263" y="87" width="141" height="32" rx="16" fill="#010409" stroke="#1F6FEB" />
+<text x="333.5" y="108" font-size="12" fill="#F0F6FC" text-anchor="middle">Transformar</text>
+<rect x="496" y="87" width="141" height="32" rx="16" fill="#010409" stroke="#1F6FEB" />
+<text x="566.5" y="108" font-size="12" fill="#F0F6FC" text-anchor="middle">Analisar</text>
+<rect x="729" y="87" width="141" height="32" rx="16" fill="#010409" stroke="#1F6FEB" />
+<text x="799.5" y="108" font-size="12" fill="#F0F6FC" text-anchor="middle">Visualizar</text>
+<g class="in" style="animation-delay:0.00s"><text x="30" y="160" font-size="27" fill="url(#metric-gradient)" font-weight="700">—</text><text x="30" y="179" font-size="9" fill="#9198A1">Contribuições no ano</text></g>
+<g class="in" style="animation-delay:0.08s"><text x="151" y="160" font-size="27" fill="url(#metric-gradient)" font-weight="700">—</text><text x="151" y="179" font-size="9" fill="#9198A1">Dias ativos</text></g>
+<g class="in" style="animation-delay:0.16s"><text x="272" y="160" font-size="27" fill="url(#metric-gradient)" font-weight="700">—</text><text x="272" y="179" font-size="9" fill="#9198A1">Sequência atual</text></g>
+<g class="in" style="animation-delay:0.24s"><text x="393" y="160" font-size="27" fill="url(#metric-gradient)" font-weight="700">—</text><text x="393" y="179" font-size="9" fill="#9198A1">Maior sequência</text></g>
+<g class="in" style="animation-delay:0.32s"><text x="514" y="160" font-size="27" fill="url(#metric-gradient)" font-weight="700">—</text><text x="514" y="179" font-size="9" fill="#9198A1">Repositórios públicos</text></g>
+<g class="in" style="animation-delay:0.40s"><text x="635" y="160" font-size="27" fill="url(#metric-gradient)" font-weight="700">—</text><text x="635" y="179" font-size="9" fill="#9198A1">Estrelas recebidas</text></g>
+<g class="in" style="animation-delay:0.48s"><text x="756" y="160" font-size="27" fill="url(#metric-gradient)" font-weight="700">—</text><text x="756" y="179" font-size="9" fill="#9198A1">Seguidores</text></g>
+<text x="30" y="220" font-size="14" fill="#F0F6FC" font-weight="700">Atividade diária</text>
+<text x="30" y="263" font-size="9" fill="#9198A1">Seg</text>
+<text x="30" y="291" font-size="9" fill="#9198A1">Qua</text>
+<text x="30" y="319" font-size="9" fill="#9198A1">Sex</text>
+<text x="30" y="375" font-size="14" fill="#F0F6FC" font-weight="700">Tendência semanal</text>
+<path class="in" d="M30 470H870V470Z" fill="url(#area)" />
+<path class="draw" pathLength="1" d="M30 470H870" fill="none" stroke="url(#flow-gradient)" stroke-width="2" stroke-linejoin="round" />
+<text x="870" y="375" font-size="10" fill="#9198A1" text-anchor="end">Aguardando atualização da API</text>
+<text x="30" y="508" font-size="14" fill="#F0F6FC" font-weight="700">Ritmo por dia da semana</text>
+<text x="30" y="533" font-size="10" fill="#9198A1">Seg</text>
+<rect class="grow" style="animation-delay:0.00s" x="68" y="524" width="0" height="9" rx="4" fill="url(#bar-gradient)" />
+<text x="420" y="533" font-size="10" fill="#F0F6FC" text-anchor="end">—</text>
+<text x="30" y="554" font-size="10" fill="#9198A1">Ter</text>
+<rect class="grow" style="animation-delay:0.08s" x="68" y="545" width="0" height="9" rx="4" fill="url(#bar-gradient)" />
+<text x="420" y="554" font-size="10" fill="#F0F6FC" text-anchor="end">—</text>
+<text x="30" y="575" font-size="10" fill="#9198A1">Qua</text>
+<rect class="grow" style="animation-delay:0.16s" x="68" y="566" width="0" height="9" rx="4" fill="url(#bar-gradient)" />
+<text x="420" y="575" font-size="10" fill="#F0F6FC" text-anchor="end">—</text>
+<text x="30" y="596" font-size="10" fill="#9198A1">Qui</text>
+<rect class="grow" style="animation-delay:0.24s" x="68" y="587" width="0" height="9" rx="4" fill="url(#bar-gradient)" />
+<text x="420" y="596" font-size="10" fill="#F0F6FC" text-anchor="end">—</text>
+<text x="30" y="617" font-size="10" fill="#9198A1">Sex</text>
+<rect class="grow" style="animation-delay:0.32s" x="68" y="608" width="0" height="9" rx="4" fill="url(#bar-gradient)" />
+<text x="420" y="617" font-size="10" fill="#F0F6FC" text-anchor="end">—</text>
+<text x="30" y="638" font-size="10" fill="#9198A1">Sáb</text>
+<rect class="grow" style="animation-delay:0.40s" x="68" y="629" width="0" height="9" rx="4" fill="url(#bar-gradient)" />
+<text x="420" y="638" font-size="10" fill="#F0F6FC" text-anchor="end">—</text>
+<text x="30" y="659" font-size="10" fill="#9198A1">Dom</text>
+<rect class="grow" style="animation-delay:0.48s" x="68" y="650" width="0" height="9" rx="4" fill="url(#bar-gradient)" />
+<text x="420" y="659" font-size="10" fill="#F0F6FC" text-anchor="end">—</text>
+<text x="480" y="508" font-size="14" fill="#F0F6FC" font-weight="700">Linguagem principal dos repositórios</text>
+<text x="480" y="532" font-size="10" fill="#F0F6FC">—</text>
+<text x="870" y="532" font-size="10" fill="#9198A1" text-anchor="end">—</text>
+<rect class="grow" style="animation-delay:0.00s" x="480" y="537" width="0" height="9" rx="4" fill="#3FB950" />
+<text x="480" y="561" font-size="10" fill="#F0F6FC">—</text>
+<text x="870" y="561" font-size="10" fill="#9198A1" text-anchor="end">—</text>
+<rect class="grow" style="animation-delay:0.10s" x="480" y="566" width="0" height="9" rx="4" fill="url(#bar-gradient)" />
+<text x="480" y="590" font-size="10" fill="#F0F6FC">—</text>
+<text x="870" y="590" font-size="10" fill="#9198A1" text-anchor="end">—</text>
+<rect class="grow" style="animation-delay:0.20s" x="480" y="595" width="0" height="9" rx="4" fill="url(#bar-gradient)" />
+<text x="480" y="619" font-size="10" fill="#F0F6FC">—</text>
+<text x="870" y="619" font-size="10" fill="#9198A1" text-anchor="end">—</text>
+<rect class="grow" style="animation-delay:0.30s" x="480" y="624" width="0" height="9" rx="4" fill="url(#bar-gradient)" />
+<text x="480" y="648" font-size="10" fill="#F0F6FC">—</text>
+<text x="870" y="648" font-size="10" fill="#9198A1" text-anchor="end">—</text>
+<rect class="grow" style="animation-delay:0.40s" x="480" y="653" width="0" height="9" rx="4" fill="url(#bar-gradient)" />
+</svg>
