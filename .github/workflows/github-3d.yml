@@ -1,0 +1,29 @@
+name: Atualizar GitHub 3D
+
+on:
+  schedule:
+    - cron: "45 3 * * *"   # 00:45 em Brasília (o cron usa UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python gerar_github_3d.py
+        env:
+          # usa o seu token, se existir; senão, o automático do Actions
+          GH_TOKEN: ${{ secrets.GH_TOKEN || github.token }}
+      - name: Salvar o SVG
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add github-activity-3d.svg
+          git diff --cached --quiet || git commit -m "Atualiza GitHub 3D"
+          git push
