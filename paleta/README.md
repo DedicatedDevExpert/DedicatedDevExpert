@@ -84,6 +84,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/DedicatedDevExpert"><img src="https://img.shields.io/badge/GitHub-DedicatedDevExpert-181717?style=flat-square&amp;logo=github&amp;logoColor=white" alt="GitHub DedicatedDevExpert"/></a>
-  <a href="https://www.linkedin.com/in/seu-usuario"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&amp;logo=linkedin&amp;logoColor=white" alt="LinkedIn"/></a>
+  <em>Aberto a estágios, projetos e boas conversas sobre tecnologia.</em>
+</p>
+
+<p align="center">
+  <a href="https://www.linkedin.com/in/marcosoliveiraso">LinkedIn</a> ·
+  <a href="../curriculo/curriculo.pdf">Currículo (PDF)</a> ·
+  <a href="https://github.com/DedicatedDevExpert?tab=repositories">Repositórios</a>
+</p>
+
+<p align="center">
+  <img src="../profile/footer.svg" width="100%" alt="Obrigado pela visita"/>
 </p>
