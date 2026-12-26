@@ -50,7 +50,7 @@
 </p>
 
 <p align="center">
-  <img src="profile/project-model.svg" width="48%" alt="Modelo de projeto em construção"/>
+  <img src="profile/project-model.svg" width="100%" alt="Modelo de projeto em construção"/>
 </p>
 
 <p align="center">
