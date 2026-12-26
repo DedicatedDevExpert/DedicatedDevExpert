@@ -90,7 +90,7 @@
 <p align="center">
   <a href="https://www.linkedin.com/in/marcosoliveiraso">LinkedIn</a> ·
   <a href="curriculo/curriculo.pdf">Currículo (PDF)</a> ·
-  <a href="https://github.com/DedicatedDevExpert?tab=repositories">Repositórios</a>
+  <a href="https://github.com/DedicatedDevExpert?tab=repositories">Repositórios</a> .
   <a href="https://github.com/CodeWizardProtech">CodeWizardProtech</a>
 </p>
 
