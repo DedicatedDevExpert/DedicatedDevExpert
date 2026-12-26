@@ -1,588 +1,506 @@
 # ==========================================
-# ETAPA 1: Bibliotecas
+# GITHUB STATS — dados reais + atualização do SVG
 # ==========================================
 
 import json
 import os
 import urllib.request
 import urllib.error
+from datetime import date, timedelta
+from getpass import getpass
+from pathlib import Path
 import xml.etree.ElementTree as ET
 
 # ==========================================
-# ETAPA 2: Configurações da API
+# CONFIGURAÇÕES
 # ==========================================
 
 GITHUB_USERNAME = "DedicatedDevExpert"
-
 GITHUB_API_URL = "https://api.github.com/graphql"
 
-# ==========================================
-# CONFIGURAÇÕES DOS ARQUIVOS SVG
-# ==========================================
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+SVG_FILE = PROJECT_ROOT / "profile" / "github-stats.svg"
 
-SVG_TEMPLATE = "profile/stats-template.svg"
-
-SVG_OUTPUT = "profile/stats-card.svg"
+NS = "http://www.w3.org/2000/svg"
+ET.register_namespace("", NS)
 
 # ==========================================
-# ETAPA 3: Consulta GraphQL
+# CONSULTA GRAPHQL
+# O calendário de contribuições é agregado pelo GitHub.
+# O GitHub não revela conteúdo de repositórios privados.
 # ==========================================
 
 QUERY = """
 query($username: String!) {
-    user(login: $username) {
-        login
-
-        repositories(
-            first: 1,
-            privacy: PUBLIC,
-            ownerAffiliations: OWNER
-        ) {
-            totalCount
-        }
-
-        followers {
-            totalCount
-        }
-
-        following {
-            totalCount
-        }
-
-        contributionsCollection {
-            contributionCalendar {
-                totalContributions
-
-                weeks {
-                    contributionDays {
-                        date
-                        weekday
-                        contributionCount
-                        contributionLevel
-                        color
-                    }
-                }
-
-                months {
-                    name
-                    firstDay
-                    totalWeeks
-                    year
-                }
-            }
-        }
+  user(login: $username) {
+    login
+    repositories(
+      first: 100,
+      privacy: PUBLIC,
+      ownerAffiliations: OWNER
+    ) {
+      totalCount
+      nodes {
+        stargazerCount
+        primaryLanguage { name }
+      }
     }
+    followers { totalCount }
+    following { totalCount }
+    contributionsCollection {
+      contributionCalendar {
+        totalContributions
+        weeks {
+          contributionDays {
+            date
+            weekday
+            contributionCount
+            contributionLevel
+          }
+        }
+        months { name firstDay totalWeeks year }
+      }
+    }
+  }
 }
 """
 
 # ==========================================
-# ETAPA 4: Obter o token de autenticação
+# TOKEN
+# Usa a variável GITHUB_TOKEN configurada no Windows.
+# Se ela não existir, solicita o token sem exibi-lo.
 # ==========================================
 
-GITHUB_TOKEN = os.getenv("GITHUB_TOKEN")
+def get_github_token():
+    # No GitHub Actions, a credencial vem dos Secrets do repositório.
+    if os.getenv("GITHUB_ACTIONS") == "true":
+        token = os.getenv("GITHUB_TOKEN")
+        if not token:
+            raise RuntimeError("GITHUB_TOKEN não foi configurado nos Secrets do GitHub.")
+        return token.strip()
 
-if not GITHUB_TOKEN:
-    raise RuntimeError(
-        "Token do GitHub não encontrado na variável GITHUB_TOKEN."
-    )
+    # Na execução local, solicitar o token evita reutilizar uma variável
+    # de ambiente antiga ou diferente daquela que acabou de ser validada.
+    token = getpass("Digite seu GitHub Token: ").strip()
+
+    if not token:
+        raise RuntimeError("Nenhum token foi informado.")
+
+    return token
+
+
 # ==========================================
-# ETAPA 5: Comunicação com a API do GitHub
+# CONSULTAR A API
 # ==========================================
 
 def fetch_github_data():
-
-    # Preparar os dados que serão enviados à API
     payload = {
         "query": QUERY,
-        "variables": {
-            "username": GITHUB_USERNAME
-        }
+        "variables": {"username": GITHUB_USERNAME}
     }
 
-    # Criar a requisição HTTP
     request = urllib.request.Request(
         GITHUB_API_URL,
         data=json.dumps(payload).encode("utf-8"),
         headers={
-            "Authorization": f"Bearer {GITHUB_TOKEN}",
+            "Authorization": f"Bearer {get_github_token()}",
             "Content-Type": "application/json",
             "Accept": "application/vnd.github+json"
         },
         method="POST"
     )
 
-    # Enviar a requisição e receber a resposta
     try:
-        with urllib.request.urlopen(request, timeout=20) as response:
+        with urllib.request.urlopen(request, timeout=30) as response:
             result = json.loads(response.read().decode("utf-8"))
-
     except urllib.error.HTTPError as error:
-        details = error.read().decode("utf-8")
-        raise RuntimeError(
-            f"Erro HTTP {error.code}: {details}"
-        ) from error
-
+        details = error.read().decode("utf-8", errors="replace")
+        raise RuntimeError(f"GitHub respondeu HTTP {error.code}: {details}") from error
     except urllib.error.URLError as error:
-        raise RuntimeError(
-            f"Falha na conexão com o GitHub: {error.reason}"
-        ) from error
+        raise RuntimeError(f"Falha de conexão com o GitHub: {error.reason}") from error
 
-    # Verificar erros retornados pelo GraphQL
     if result.get("errors"):
-        raise RuntimeError(
-            json.dumps(result["errors"], ensure_ascii=False, indent=2)
-        )
+        raise RuntimeError(json.dumps(result["errors"], ensure_ascii=False, indent=2))
 
-    # Recuperar os dados do usuário
     user = result.get("data", {}).get("user")
-
-    if user is None:
-        raise RuntimeError(
-            "Não foi possível localizar o perfil informado."
-        )
+    if not user:
+        raise RuntimeError("Perfil não encontrado. Confira GITHUB_USERNAME.")
 
     return user
-# ==========================================
-# FUNÇÃO AUXILIAR: Preparar células do calendário
-# ==========================================
-
-def prepare_contribution_cells(weeks):
-
-    cells = []
-
-    # Percorrer cada semana do calendário
-    for week_index, week in enumerate(weeks):
-
-        # Percorrer os dias da semana
-        for day in week["contributionDays"]:
-
-            cell = {
-                "date": day["date"],
-                "x": week_index * 12,
-                "y": day["weekday"] * 12,
-                "contribution_count": day["contributionCount"],
-                "level": day["contributionLevel"]
-            }
-
-            cells.append(cell)
-
-    return cells
-# ==========================================
-# FUNÇÃO AUXILIAR: Carregar modelo SVG
-# ==========================================
-
-def load_svg_template():
-
-    # Abrir e interpretar o arquivo SVG
-    tree = ET.parse(SVG_TEMPLATE)
-
-    # Obter o elemento principal do documento
-    root = tree.getroot()
-
-    return tree, root
-# ==========================================
-# FUNÇÃO AUXILIAR: Localizar grupo de contribuições
-# ==========================================
-
-def find_contribution_group(root):
-
-    # Localizar o grupo que receberá as células
-    contribution_group = root.find(
-        ".//*[@id='contribution-cells']"
-    )
-
-    # Verificar se o grupo foi encontrado
-    if contribution_group is None:
-        raise ValueError(
-            "Grupo contribution-cells não encontrado no SVG."
-        )
-
-    return contribution_group
 
 
 # ==========================================
-# ETAPA 5.X: Atualizar indicadores do GitHub
+# CÁLCULOS A PARTIR DOS DADOS RECEBIDOS
 # ==========================================
 
-def update_metric_values(root, user):
-
-    # Dicionário com os IDs do SVG e seus respectivos valores
-    metrics = {
-        "repositories-count": user["repositories"]["totalCount"],
-        "followers-count": user["followers"]["totalCount"],
-        "following-count": user["following"]["totalCount"]
-    }
-
-    # Percorre cada indicador para atualizar o SVG
-    for element_id, value in metrics.items():
-
-        # Localiza o elemento pelo ID
-        element = root.find(f".//*[@id='{element_id}']")
-
-        # Verifica se o elemento existe
-        if element is None:
-            raise ValueError(
-                f"Indicador não encontrado no SVG: {element_id}"
-            )
-
-        # Substitui o conteúdo pelo valor real
-        element.text = str(value)
-
-# ==========================================
-# FUNÇÃO AUXILIAR: Adicionar dias da semana
-# ==========================================
-
-def add_weekday_labels(root):
-
-    # Localizar o grupo que receberá os dias da semana
-    weekday_group = root.find(
-        ".//*[@id='weekday-labels']"
-    )
-
-    # Verificar se o grupo foi encontrado
-    if weekday_group is None:
-        raise ValueError(
-            "Grupo weekday-labels não encontrado no SVG."
-        )
-
-    # Identificar o namespace do documento SVG
-    namespace = weekday_group.tag.split("}")[0].strip("{")
-
-    # Definir a tag XML para os elementos de texto
-    text_tag = f"{{{namespace}}}text"
-
-    # Remover rótulos anteriores para evitar duplicações
-    for child in list(weekday_group):
-        weekday_group.remove(child)
-
-    # Definir os dias que serão exibidos e suas posições
-    weekdays = [
-        {"label": "Seg", "y": 21},
-        {"label": "Qua", "y": 45},
-        {"label": "Sex", "y": 69}
-    ]
-
-    # Criar os elementos de texto no SVG
-    for day in weekdays:
-
-        text_element = ET.SubElement(
-            weekday_group,
-            text_tag,
-            {
-                "x": "43",
-                "y": str(day["y"])
-            }
-        )
-
-        text_element.text = day["label"]
-        
-
-# ==========================================
-# FUNÇÃO AUXILIAR: Adicionar nomes dos meses
-# ==========================================
-
-def add_month_labels(root, weeks, months):
-
-    # Localizar o grupo que receberá os nomes dos meses
-    month_group = root.find(
-        ".//*[@id='month-labels']"
-    )
-
-    # Verificar se o grupo foi encontrado
-    if month_group is None:
-        raise ValueError(
-            "Grupo month-labels não encontrado no SVG."
-        )
-
-    # Identificar o namespace do documento SVG
-    namespace = month_group.tag.split("}")[0].strip("{")
-
-    # Definir a tag XML para os elementos de texto
-    text_tag = f"{{{namespace}}}text"
-
-    # Remover rótulos anteriores para evitar duplicações
-    for child in list(month_group):
-        month_group.remove(child)
-
-    # Criar um dicionário relacionando datas às semanas
-    date_to_week = {}
-
-    for week_index, week in enumerate(weeks):
-
-        for day in week["contributionDays"]:
-
-            date_to_week[day["date"]] = week_index
-
-    # Percorrer os meses retornados pela API
-    for month in months:
-
-        # Obter o primeiro dia do mês
-        first_day = month["firstDay"]
-
-        # Verificar se essa data está dentro do calendário
-        if first_day not in date_to_week:
-            continue
-
-        # Descobrir a coluna correspondente ao mês
-        week_index = date_to_week[first_day]
-
-        # Calcular a posição horizontal do rótulo
-        x_position = week_index * 12
-
-        # Criar o elemento de texto no SVG
-        text_element = ET.SubElement(
-            month_group,
-            text_tag,
-            {
-                "x": str(x_position),
-                "y": "260"
-            }
-        )
-
-        # Inserir o nome do mês
-        text_element.text = month["name"]
-
-# ==========================================
-# FUNÇÃO AUXILIAR: Criar células no SVG
-# ==========================================
-
-def add_contribution_cells(group, cells):
-    
-    
-    # Relacionar os níveis da API aos gradientes do SVG
-    level_mapping = {
-        "NONE": "level-0",
-        "FIRST_QUARTILE": "level-1",
-        "SECOND_QUARTILE": "level-2",
-        "THIRD_QUARTILE": "level-3",
-        "FOURTH_QUARTILE": "level-4"
-    }
-
-    # Identificar o namespace utilizado pelo SVG
-    namespace = group.tag.split("}")[0].strip("{")
-
-    # Definir a tag rect dentro do namespace
-    rect_tag = f"{{{namespace}}}rect"
-
-    # Limpar células anteriores, evitando duplicações
-    for child in list(group):
-        group.remove(child)
-
-    # Criar um quadradinho para cada dia
-    for cell in cells:
-
-        level_id = level_mapping[cell["level"]]
-
-        ET.SubElement(
-            group,
-            rect_tag,
-            {
-                "x": str(cell["x"]),
-                "y": str(cell["y"]),
-                "width": "10",
-                "height": "10",
-                "rx": "2",
-                "fill": f"url(#{level_id})"
-            }
-        )
-# ==========================================
-# FUNÇÃO AUXILIAR: Atualizar cartão SVG
-# ==========================================
-
-def update_svg_card(weeks, months, user):
-
-    # Preparar as coordenadas das células
-    cells = prepare_contribution_cells(weeks)
-
-    # Carregar o modelo SVG
-    tree, root = load_svg_template()
-
-    # Localizar o grupo de contribuições
-    contribution_group = find_contribution_group(root)
-
-    # Atualizar os indicadores do GitHub
-    update_metric_values(root, user)
-
-    # Inserir as células no SVG
-    add_contribution_cells(contribution_group, cells)
-
-    # Inserir os dias da semana no SVG
-    add_weekday_labels(root)
-
-    # Inserir os nomes dos meses no SVG
-    add_month_labels(root, weeks, months)
-
-    # Salvar o SVG atualizado
-    tree.write(
-        SVG_OUTPUT,
-        encoding="utf-8",
-        xml_declaration=True
-    )
-
-    print(f"\nCartão SVG atualizado: {SVG_OUTPUT}")
-# ==========================================
-# ETAPA 6: Exibir estatísticas no terminal
-# ==========================================
-
-def display_github_data(user):
-
-    print("\n" + "=" * 40)
-    print("       GITHUB STATISTICS")
-    print("=" * 40)
-
-    print(f"Perfil: {user['login']}")
-
-    print(
-        f"Repositórios públicos: "
-        f"{user['repositories']['totalCount']}"
-    )
-
-    print(
-        f"Followers: "
-        f"{user['followers']['totalCount']}"
-    )
-
-    print(
-        f"Following: "
-        f"{user['following']['totalCount']}"
-    )
-
-    # ==========================================
-    # ETAPA 7: Exibir resumo do calendário
-    # ==========================================
-
-    calendar = user["contributionsCollection"]["contributionCalendar"]
-
-    weeks = calendar["weeks"]
-    
-    # ==========================================
-    # TESTE: Conferir coordenadas das células
-    # ==========================================
-
-    cells = prepare_contribution_cells(weeks)
-
-    print("\nCOORDENADAS DAS CÉLULAS")
-
-    for cell in cells[:10]:
-        print(
-            f"Data: {cell['date']} | "
-            f"X: {cell['x']} | "
-            f"Y: {cell['y']} | "
-            f"Contribuições: {cell['contribution_count']} | "
-            f"Nível: {cell['level']}"
-        )
-
-    print(f"\nTotal de células preparadas: {len(cells)}")
-
-    total_days = sum(
-        len(week["contributionDays"])
-        for week in weeks
-    )
-
-    print("\nGITHUB CONTRIBUTIONS")
-    print(f"Total de contribuições: {calendar['totalContributions']}")
-    print(f"Quantidade de semanas: {len(weeks)}")
-    print(f"Quantidade de dias: {total_days}")
-
-    # Conferir a primeira e a última data recebida
-    first_day = weeks[0]["contributionDays"][0]
-    last_week = weeks[-1]["contributionDays"]
-    last_day = last_week[-1]
-
-    print(f"Primeira data: {first_day['date']}")
-    print(f"Última data: {last_day['date']}")
-
-    # ==========================================
-    # ETAPA 7.1: Inspecionar os dados diários
-    # ==========================================
-
-    print("\nAMOSTRA DE CONTRIBUIÇÕES")
-
-    sample_days = [
+def flatten_days(weeks):
+    return [
         day
         for week in weeks
         for day in week["contributionDays"]
-    ][:10]
+    ]
 
-    for day in sample_days:
-        print(
-            f"Data: {day['date']} | "
-            f"Dia da semana: {day['weekday']} | "
-            f"Contribuições: {day['contributionCount']} | "
-            f"Nível: {day['contributionLevel']}"
-        )
 
-    print(
-        f"\nDias na primeira semana: "
-        f"{len(weeks[0]['contributionDays'])}"
+def calculate_streaks(days):
+    active_dates = {
+        date.fromisoformat(day["date"])
+        for day in days
+        if day["contributionCount"] > 0
+    }
+
+    if not active_dates:
+        return 0, 0
+
+    ordered = sorted(active_dates)
+    longest = current = 1
+
+    for previous, actual in zip(ordered, ordered[1:]):
+        if actual == previous + timedelta(days=1):
+            current += 1
+        else:
+            current = 1
+        longest = max(longest, current)
+
+    # A sequência atual pode terminar hoje ou ontem.
+    today = date.today()
+    anchor = today if today in active_dates else today - timedelta(days=1)
+
+    current_streak = 0
+    cursor = anchor
+    while cursor in active_dates:
+        current_streak += 1
+        cursor -= timedelta(days=1)
+
+    return current_streak, longest
+
+
+def collect_metrics(user):
+    calendar = user["contributionsCollection"]["contributionCalendar"]
+    days = flatten_days(calendar["weeks"])
+
+    active_days = sum(day["contributionCount"] > 0 for day in days)
+    current_streak, longest_streak = calculate_streaks(days)
+
+    repositories = user["repositories"]["nodes"]
+    stars = sum(repo["stargazerCount"] for repo in repositories)
+
+    weekday_totals = [0] * 7
+    for day in days:
+        weekday_totals[day["weekday"]] += day["contributionCount"]
+
+    weekly_totals = [
+        sum(day["contributionCount"] for day in week["contributionDays"])
+        for week in calendar["weeks"]
+    ]
+
+    language_counts = {}
+    for repo in repositories:
+        language = (repo.get("primaryLanguage") or {}).get("name")
+        if language:
+            language_counts[language] = language_counts.get(language, 0) + 1
+
+    languages = sorted(
+        language_counts.items(),
+        key=lambda item: item[1],
+        reverse=True
+    )[:5]
+
+    return {
+        "calendar": calendar,
+        "days": days,
+        "active_days": active_days,
+        "current_streak": current_streak,
+        "longest_streak": longest_streak,
+        "stars": stars,
+        "weekday_totals": weekday_totals,
+        "weekly_totals": weekly_totals,
+        "languages": languages,
+        "language_total": sum(language_counts.values()),
+        "repositories": user["repositories"]["totalCount"],
+        "followers": user["followers"]["totalCount"],
+        "following": user["following"]["totalCount"],
+    }
+
+
+# ==========================================
+# FUNÇÕES AUXILIARES PARA EDITAR O SVG
+# ==========================================
+
+def tag(name):
+    return f"{{{NS}}}{name}"
+
+
+def all_text(root):
+    return [
+        element for element in root.iter(tag("text"))
+        if element.text and element.text.strip()
+    ]
+
+
+def find_text(root, content):
+    for element in all_text(root):
+        if element.text.strip() == content:
+            return element
+    return None
+
+
+def set_metric(root, label, value):
+    label_element = find_text(root, label)
+    if label_element is None:
+        raise ValueError(f"Rótulo não encontrado no SVG: {label}")
+
+    parent = next(
+        (node for node in root.iter()
+         if label_element in list(node)),
+        None
     )
+    if parent is None:
+        raise ValueError(f"Grupo do indicador não encontrado: {label}")
 
-    print(
-        f"Dias na última semana: "
-        f"{len(weeks[-1]['contributionDays'])}"
+    value_element = next(
+        (child for child in list(parent)
+         if child.tag == tag("text") and child is not label_element),
+        None
     )
+    if value_element is None:
+        raise ValueError(f"Valor do indicador não encontrado: {label}")
 
-    # ==========================================
-    # ETAPA 7.2: Analisar níveis de contribuição
-    # ==========================================
+    value_element.text = str(value)
 
-    print("\nDISTRIBUIÇÃO DOS NÍVEIS DE CONTRIBUIÇÃO")
 
-    level_counts = {}
+def add_title(parent, x, y, value):
+    element = ET.SubElement(parent, tag("title"))
+    element.text = value
 
-    for week in weeks:
+
+def remove_calendar_groups(root):
+    # As semanas antigas são grupos animados com retângulos.
+    for child in list(root):
+        if child.tag != tag("g"):
+            continue
+        rects = child.findall(f".//{tag('rect')}")
+        if rects and any(230 <= float(rect.get("y", 0)) <= 330 for rect in rects):
+            root.remove(child)
+
+    # Remover os nomes de mês antigos para recriá-los com as datas da API.
+    for element in list(root):
+        if element.tag == tag("text") and element.get("y") == "232":
+            root.remove(element)
+
+
+def render_calendar(root, calendar):
+    weeks = calendar["weeks"]
+    remove_calendar_groups(root)
+
+    month_names = {
+        "January": "Jan", "February": "Fev", "March": "Mar",
+        "April": "Abr", "May": "Mai", "June": "Jun",
+        "July": "Jul", "August": "Ago", "September": "Set",
+        "October": "Out", "November": "Nov", "December": "Dez"
+    }
+
+    first_day_to_week = {}
+    for week_index, week in enumerate(weeks):
         for day in week["contributionDays"]:
+            first_day_to_week[day["date"]] = week_index
 
-            level = day["contributionLevel"]
-
-            level_counts[level] = level_counts.get(level, 0) + 1
-
-    for level, quantity in level_counts.items():
-        print(f"{level}: {quantity} dias")
-
-    # ==========================================
-    # ETAPA 7.3: Informações dos meses
-    # ==========================================
-
-    print("\nMESES DO CALENDÁRIO")
-
-    months = calendar["months"]
-
-    for month in months:
-        print(
-            f"Mês: {month['name']} | "
-            f"Primeiro dia: {month['firstDay']} | "
-            f"Semanas: {month['totalWeeks']} | "
-            f"Ano: {month['year']}"
+    for month in calendar["months"]:
+        # O rótulo fica na primeira coluna que começa dentro do mês.
+        # Isso evita sobrepor dois nomes quando o mês começa no meio da semana.
+        month_start = date.fromisoformat(month["firstDay"])
+        first_sunday = month_start + timedelta(days=(6 - month_start.weekday()) % 7)
+        label_date = first_sunday.isoformat()
+        week_index = first_day_to_week.get(label_date)
+        if week_index is None:
+            week_index = first_day_to_week.get(month["firstDay"])
+        if week_index is None:
+            continue
+        x = 65 + week_index * 15.1
+        label = month_names.get(month["name"], month["name"][:3])
+        text = ET.Element(tag("text"), {
+            "x": f"{x:.1f}", "y": "232",
+            "font-size": "9", "fill": "#9198A1"
+        })
+        text.text = label
+        # Insert month labels before the contribution columns.
+        insert_at = next(
+            (i for i, child in enumerate(list(root))
+             if child.tag == tag("text") and child.get("y") == "220"),
+            len(root)
         )
+        root.insert(insert_at, text)
 
-    print("=" * 40)
+    for week_index, week in enumerate(weeks):
+        group = ET.SubElement(root, tag("g"), {
+            "class": "in",
+            "style": f"animation-delay:{week_index * 0.02:.2f}s"
+        })
+
+        x = 65 + week_index * 15.1
+        for day in week["contributionDays"]:
+            y = 240 + day["weekday"] * 14
+            level = day["contributionLevel"]
+            level_id = {
+                "NONE": "level-0",
+                "FIRST_QUARTILE": "level-1",
+                "SECOND_QUARTILE": "level-2",
+                "THIRD_QUARTILE": "level-3",
+                "FOURTH_QUARTILE": "level-4"
+            }.get(level, "level-0")
+
+            rect = ET.SubElement(group, tag("rect"), {
+                "x": f"{x:.1f}", "y": str(y),
+                "width": "11", "height": "11",
+                "rx": "2", "fill": f"url(#{level_id})"
+            })
+            add_title(
+                rect, x, y,
+                f"{date.fromisoformat(day['date']).strftime('%d/%m/%Y')}: "
+                f"{day['contributionCount']} contribuições"
+            )
+
+
+def render_weekly_trend(root, metrics):
+    weekly = metrics["weekly_totals"]
+    if not weekly:
+        return
+
+    maximum = max(weekly) or 1
+    points = []
+    for index, value in enumerate(weekly):
+        x = 30 + index * (840 / max(len(weekly) - 1, 1))
+        y = 465 - (value / maximum) * 70
+        points.append((x, y))
+
+    line = " ".join(
+        f"{'M' if i == 0 else 'L'}{x:.1f} {y:.1f}"
+        for i, (x, y) in enumerate(points)
+    )
+    area = f"{line} L870 470 L30 470Z"
+
+    paths = [
+        element for element in root.findall(tag("path"))
+        if element.get("class") in ("in", "draw")
+    ]
+    if len(paths) >= 2:
+        paths[0].set("d", area)
+        paths[1].set("d", line)
+        paths[1].set("stroke", "url(#flow-gradient)")
+
+    peak = max(weekly)
+    peak_text = next(
+        (e for e in all_text(root)
+         if (e.text or "").strip().startswith("pico:")
+         or (e.text or "").strip() == "Aguardando atualização da API"),
+        None
+    )
+    if peak_text is not None:
+        peak_text.text = f"pico: {peak} contribuições em uma semana"
+
+
+def render_weekday_bars(root, metrics):
+    labels = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"]
+    totals = metrics["weekday_totals"]
+    maximum = max(totals) or 1
+
+    for index, (label, total) in enumerate(zip(labels, totals)):
+        y_text = str(533 + index * 21)
+        value_element = next(
+            (e for e in all_text(root)
+             if e.get("x") == "420" and e.get("y") == y_text),
+            None
+        )
+        bar = next(
+            (e for e in root.findall(tag("rect"))
+             if e.get("x") == "68" and e.get("y") == str(524 + index * 21)),
+            None
+        )
+        if value_element is not None:
+            value_element.text = str(total)
+        if bar is not None:
+            bar.set("width", f"{(total / maximum) * 300:.1f}")
+            bar.set("fill", "url(#bar-gradient)")
+
+
+def render_languages(root, metrics):
+    languages = metrics["languages"]
+    total = metrics["language_total"] or 1
+    existing_names = [
+        e for e in all_text(root)
+        if e.get("x") == "480" and e.get("y") in
+        {str(532 + i * 29) for i in range(5)}
+    ]
+    existing_percent = [
+        e for e in all_text(root)
+        if e.get("x") == "870" and e.get("y") in
+        {str(532 + i * 29) for i in range(5)}
+    ]
+    existing_bars = [
+        e for e in root.findall(tag("rect"))
+        if e.get("x") == "480" and e.get("y") in
+        {str(537 + i * 29) for i in range(5)}
+    ]
+
+    for i in range(5):
+        if i < len(languages):
+            name, count = languages[i]
+            percentage = round(count / total * 100)
+            if i < len(existing_names):
+                existing_names[i].text = name
+            if i < len(existing_percent):
+                existing_percent[i].text = f"{percentage}%"
+            if i < len(existing_bars):
+                existing_bars[i].set("width", f"{167.1 * percentage / 43:.1f}")
+                existing_bars[i].set("fill", "url(#lang-gradient)")
+        else:
+            if i < len(existing_names):
+                existing_names[i].text = "—"
+            if i < len(existing_percent):
+                existing_percent[i].text = "—"
+            if i < len(existing_bars):
+                existing_bars[i].set("width", "0")
+
+
 # ==========================================
-# ETAPA 8: Execução principal
+# ATUALIZAR O CARTÃO
 # ==========================================
 
+def update_svg(user):
+    metrics = collect_metrics(user)
+    tree = ET.parse(SVG_FILE)
+    root = tree.getroot()
 
+    set_metric(root, "Contribuições no ano", metrics["calendar"]["totalContributions"])
+    set_metric(root, "Dias ativos", metrics["active_days"])
+    set_metric(root, "Sequência atual", metrics["current_streak"])
+    set_metric(root, "Maior sequência", metrics["longest_streak"])
+    set_metric(root, "Repositórios públicos", metrics["repositories"])
+    set_metric(root, "Estrelas recebidas", metrics["stars"])
+    set_metric(root, "Seguidores", metrics["followers"])
+
+    render_calendar(root, metrics["calendar"])
+    render_weekly_trend(root, metrics)
+    render_weekday_bars(root, metrics)
+    render_languages(root, metrics)
+
+    tree.write(SVG_FILE, encoding="utf-8", xml_declaration=True)
+    print(f"\nSVG atualizado com dados reais: {SVG_FILE}")
+    print(f"Contribuições: {metrics['calendar']['totalContributions']}")
+    print(f"Dias ativos: {metrics['active_days']}")
+    print(f"Repositórios públicos: {metrics['repositories']}")
+    print(f"Estrelas recebidas: {metrics['stars']}")
+    print("Linguagens por repositório:", metrics["languages"])
+
+
+# ==========================================
+# EXECUÇÃO
+# ==========================================
 
 if __name__ == "__main__":
-
     try:
-        # Consultar os dados do GitHub
-        github_data = fetch_github_data()
-
-        # Exibir os resultados
-        display_github_data(github_data)
-
-        # ==========================================
-        # ATUALIZAR CARTÃO SVG
-        # ==========================================
-
-        calendar = github_data["contributionsCollection"]["contributionCalendar"]
-
-        update_svg_card(
-                        calendar["weeks"],
-                        calendar["months"],
-                        github_data
-                       )
-
-    except (RuntimeError, ValueError, OSError) as error:
-        print(f"\nErro: {error}")
+        print(f"Consultando o GitHub: {GITHUB_USERNAME}")
+        github_user = fetch_github_data()
+        update_svg(github_user)
+    except (RuntimeError, ValueError, OSError, KeyError) as error:
+        print(f"\nNão foi possível atualizar o cartão: {error}")
+        raise
