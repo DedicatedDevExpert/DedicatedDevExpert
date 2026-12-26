@@ -58,11 +58,11 @@
 </p>
 
 <p align="center">
-  <a href="https://www.python.org"><img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&amp;logo=python&amp;logoColor=white" alt="Python"/></a>
-  <a href="https://scikit-learn.org"><img src="https://img.shields.io/badge/Machine_Learning-FF6F00?style=flat-square&amp;logo=scikitlearn&amp;logoColor=white" alt="Machine Learning"/></a>
-  <a href="https://pandas.pydata.org"><img src="https://img.shields.io/badge/Data_Science-4E9F3D?style=flat-square&amp;logo=pandas&amp;logoColor=white" alt="Data Science"/></a>
-  <a href="https://streamlit.io"><img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&amp;logo=streamlit&amp;logoColor=white" alt="Streamlit"/></a>
-  <a href="https://opencv.org"><img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&amp;logo=opencv&amp;logoColor=white" alt="OpenCV"/></a>
+  <a href="https://www.python.org"><img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"/></a>
+  <a href="https://scikit-learn.org"><img src="https://img.shields.io/badge/Machine_Learning-FF6F00?style=flat-square&logo=scikitlearn&logoColor=white" alt="Machine Learning"/></a>
+  <a href="https://pandas.pydata.org"><img src="https://img.shields.io/badge/Data_Science-4E9F3D?style=flat-square&logo=pandas&logoColor=white" alt="Data Science"/></a>
+  <a href="https://streamlit.io"><img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit"/></a>
+  <a href="https://opencv.org"><img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white" alt="OpenCV"/></a>
 </p>
 
 <h2 align="center">📈 Atividade no GitHub</h2>
