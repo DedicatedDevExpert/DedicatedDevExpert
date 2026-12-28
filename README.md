@@ -84,7 +84,7 @@
 </p>
 
 <p align="center">
-  <em>Aberto a estágios, projetos e boas conversas sobre tecnologia.</em>
+  <em>Aberto para projetos e boas conversas sobre tecnologia.</em>
 </p>
 
 <p align="center">
