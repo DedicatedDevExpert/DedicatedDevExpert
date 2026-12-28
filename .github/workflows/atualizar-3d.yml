@@ -15,12 +15,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python gerar_github_3d.py
+      - run: python scripts/gerar_github_3d.py && mv scripts/github-activity-3d.svg profile/github-activity-3d.svg
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN || github.token }}
       - name: Salvar se mudou
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add github-activity-3d.svg
+          git add profile/github-activity-3d.svg
           git diff --cached --quiet || (git commit -m "Atualiza gráfico 3D" && git pull --rebase && git push)
