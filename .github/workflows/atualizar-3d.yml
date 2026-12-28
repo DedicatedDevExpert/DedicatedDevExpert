@@ -5,6 +5,8 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: grafico-3d
 jobs:
   gerar:
     runs-on: ubuntu-latest
@@ -21,4 +23,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add github-activity-3d.svg
-          git diff --cached --quiet || (git commit -m "Atualiza gráfico 3D" && git push)
+          git diff --cached --quiet || (git commit -m "Atualiza gráfico 3D" && git pull --rebase && git push)
