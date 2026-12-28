@@ -10,11 +10,17 @@ TIPOS = [("totalCommitContributions", "Commits"), ("totalPullRequestContribution
          ("totalIssueContributions", "Issues"), ("totalPullRequestReviewContributions", "Revisões"),
          ("totalRepositoryContributions", "Repositórios criados/forks")]
 
+def ler_token():
+    token = os.environ.get("GH_TOKEN", "").strip().strip("\"'")
+    if not token.startswith(("ghp_", "github_pat_")) or not token.isascii() or len(token.split()) != 1:
+        raise SystemExit("PAINEL_TOKEN inválido: salve no segredo somente o token (ghp_... ou github_pat_...).")
+    return token
+
 def api(query, **variaveis):
     req = urllib.request.Request(
         "https://api.github.com/graphql",
         json.dumps({"query": query, "variables": variaveis}).encode(),
-        {"Authorization": "Bearer " + os.environ["GH_TOKEN"]})
+        {"Authorization": "Bearer " + ler_token()})
     with urllib.request.urlopen(req, timeout=60) as r:
         dados = json.load(r)
     if "errors" in dados:  # não salva gráfico com dados incompletos
