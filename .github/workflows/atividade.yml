@@ -10,12 +10,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 gerar_atividade.py
+      - run: python3 scripts/gerar_atividade.py
         env:
           GH_TOKEN: ${{ secrets.PAINEL_TOKEN }}
           INICIO: "2025-01-01"
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add atividade.svg
+          git add profile/atividade.svg
           git diff --cached --quiet || (git commit -m "Atualiza atividade" && git push)

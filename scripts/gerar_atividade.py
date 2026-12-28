@@ -2,6 +2,7 @@
 import json, os, urllib.request
 from datetime import datetime, date, time, timedelta
 from html import escape
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 FUSO = ZoneInfo("America/Sao_Paulo")
@@ -121,5 +122,7 @@ def desenhar(inicio, semanas, repos):
 
 if __name__ == "__main__":
     svg = desenhar(*coletar())
-    with open("atividade.svg", "w", encoding="utf-8") as arq:
+    destino = Path(__file__).resolve().parents[1] / "profile" / "atividade.svg"
+    with open(destino, "w", encoding="utf-8", newline="\n") as arq:
         arq.write(svg)
+    print("Gerado:", destino)
